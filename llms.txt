@@ -20,10 +20,14 @@ The website is available in English and Serbian.
 - Process: CP Security scans source code and reports verified findings; the client's team fixes them; CP Security rescans to verify the changes.
 - Guarantee: you pay only if we find critical vulnerabilities in your code; if the analysis uncovers none, you pay nothing.
 - Report estimate: €0.005 per source line, rounded to the nearest euro; final pricing is confirmed after reviewing the project scope.
+- Turnaround: indicative scan and report estimate of 1–2 business days for 100k LOC and 3–5 business days for 500k LOC, starting after complete source-code access is available; not an SLA.
+- Retesting: one verification round for originally reported findings after the client's team applies fixes; additional rounds are scoped separately.
+- Security and privacy: NDA can be signed before code sharing; data handling is designed around GDPR principles, including data minimization; DORA/NIS2 can be considered for relevant financial institutions; client code is not used to train AI models, and scan artifacts are deleted after each scan.
 - Access required: read-only repository access or an exported archive, according to the client's security policy. No production access. The scanner can run on client-provided machines and use the client's AI/LLM systems.
 - Coverage: 100+ vulnerability classes - injection and server-side attacks (SQLi, command injection, SSTI, XXE, SSRF, path traversal, unsafe deserialization), broken access control and auth (IDOR/BOLA, privilege escalation, JWT/OAuth/SAML flaws, hardcoded secrets, misconfigured BaaS rules), AI and LLM security (OWASP LLM Top 10, MCP server review, prompt-injection boundaries, tool-abuse paths), and cloud, IaC and smart contracts (Terraform, Kubernetes, CI/CD, nginx configs, Solidity/Solana).
 - How the AI SAST works: source → sink taint analysis in a read-once pass per file, an adversarial judge gate issuing CONFIRMED, LIKELY, or FALSE POSITIVE verdicts tied to exact lines, and git-SHA-aware cross-scan memory.
 - Report: every scan ends with one self-contained report - prioritized findings with exact file and line, flow, impact, adversarial review, and a concrete fix for each finding.
+- Report format: CISO-focused summary and prioritized, evidence-backed findings with severity, CVSS where applicable, reproducible PoC/evidence, impact, and remediation guidance; board-ready summaries and remediation diffs can be included when agreed in scope.
 - Founders: Predrag Cujanovic (@cujanovic), OWASP Serbia Chapter leader and security researcher, HackerOne disclosures (Cloudflare, DuckDuckGo, Starbucks, Xiaomi); Nemanja Cedomirovic (@cedomirovic), co-founder, founder of Growit, co-founder of PHP Serbia.
 - Contact: nemanja@growit.tech · Belgrade / remote
 - Languages: English (en), Serbian (sr)

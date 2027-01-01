@@ -183,6 +183,13 @@
     }
 
     .nav-links a:hover { color: var(--text-main); }
+    .nav-links a[aria-current] {
+      color: var(--text-main);
+      text-decoration: underline;
+      text-decoration-color: #6ab5cb;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 8px;
+    }
 
     .nav-right {
       display: flex;
@@ -267,6 +274,13 @@
 
     .mobile-nav a:last-child { border-bottom: none; }
     .mobile-nav a:hover, .mobile-nav a:focus { color: var(--text-main); }
+    .mobile-nav a[aria-current] {
+      color: var(--text-main);
+      text-decoration: underline;
+      text-decoration-color: #6ab5cb;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+    }
 
     .lang-switch {
       display: inline-flex;
@@ -499,6 +513,10 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
+    }
+
+    .assessment-delivery {
+      margin-top: 20px;
     }
 
     .card {
@@ -1398,6 +1416,13 @@
       line-height: 1.2;
     }
 
+    .cost-calculator .cost-calc-guarantee {
+      margin-top: 6px;
+      color: #b7dfa1;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
     .cost-calc-rate {
       font-size: 0.78rem !important;
     }
@@ -1671,8 +1696,8 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#engage" data-i18n="nav_engage">How it works</a>
-        <a href="#scanner" data-i18n="nav_scanner">The AI SAST</a>
+        <a href="#engage" data-nav-section="engage" data-i18n="nav_engage">How it works</a>
+        <a href="#scanner" data-nav-section="scanner" data-i18n="nav_scanner">The AI SAST</a>
         <a href="report.html" data-report-page data-i18n="nav_report">Sample report</a>
       </nav>
 
@@ -1685,8 +1710,8 @@
       </div>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" data-i18n-aria-label="nav_mobile_label">
-      <a href="#engage" data-i18n="nav_engage">How it works</a>
-      <a href="#scanner" data-i18n="nav_scanner">The AI SAST</a>
+      <a href="#engage" data-nav-section="engage" data-i18n="nav_engage">How it works</a>
+      <a href="#scanner" data-nav-section="scanner" data-i18n="nav_scanner">The AI SAST</a>
       <a href="report.html" data-report-page data-i18n="nav_report">Sample report</a>
     </nav>
   </header>
@@ -1739,7 +1764,7 @@
   <div class="banks-band" aria-label="Banking clients" data-i18n-aria-label="banks_label">
     <div class="container">
       <p class="banks-note" data-i18n="banks_note">
-        These are some of the banks Nemanja primarily works with through Growit.
+        Leadership experience across Tier-1 and regional banking environments through prior advisory and delivery work.
       </p>
       <div class="banks-carousel">
       <div class="banks-grid" id="banksGrid">
@@ -1862,6 +1887,17 @@
         </article>
       </div>
 
+      <div class="grid-2 assessment-delivery">
+        <article class="card">
+          <h3 data-i18n="turnaround_title">Indicative scan and report turnaround</h3>
+          <p data-i18n="turnaround_desc">Estimate, not an SLA: 1–2 business days for 100k LOC and 3–5 business days for 500k LOC, starting once complete source-code access is available.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="retest_title">Included verification</h3>
+          <p data-i18n="retest_desc">One verification round for originally reported findings after your team applies fixes; additional rounds are scoped separately.</p>
+        </article>
+      </div>
+
       <div class="guarantee-band">
         <div class="guarantee-icon" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1890,19 +1926,47 @@
       </div>
 
       <div class="cost-calculator">
-        <h3 data-i18n="cost_calc_title">Estimate your report cost</h3>
+        <h3 data-i18n="cost_calc_title">Estimate your report cost*</h3>
         <p data-i18n="cost_calc_desc">Enter the approximate number of lines in your source code.</p>
         <div class="cost-calc-controls">
           <div class="cost-calc-field">
             <label for="sourceLineCount" data-i18n="cost_calc_lines">Lines of code</label>
-            <input id="sourceLineCount" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 100.000" data-i18n-placeholder="cost_calc_placeholder" aria-describedby="costCalcRate">
+            <input id="sourceLineCount" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 100.000" data-i18n-placeholder="cost_calc_placeholder" aria-describedby="costCalcRate costCalcGuarantee">
           </div>
           <div class="cost-calc-result" aria-live="polite" aria-atomic="true">
             <span data-i18n="cost_calc_result">Estimated report cost</span>
             <strong id="costCalcAmount">—</strong>
           </div>
         </div>
-        <p class="cost-calc-rate" id="costCalcRate" data-i18n="cost_calc_rate">Estimate: €0.005 per source line. Final pricing is confirmed after reviewing the project scope.</p>
+        <p class="cost-calc-rate" id="costCalcRate" data-i18n="cost_calc_rate">Estimate: €0.005 per source line, rounded to the nearest euro. Final pricing is confirmed after reviewing the project scope.</p>
+        <p class="cost-calc-guarantee" id="costCalcGuarantee" data-i18n="cost_calc_guarantee">* You are charged only if the scanner finds critical vulnerabilities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="security-privacy">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="privacy_title">Security &amp; privacy</h2>
+        <p data-i18n="privacy_sub">Confidentiality and data protection are considered throughout the assessment.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card">
+          <h3 data-i18n="privacy_nda_title">Confidentiality first</h3>
+          <p data-i18n="privacy_nda_desc">We can sign an NDA before any source code is shared.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="privacy_gdpr_title">GDPR-conscious handling</h3>
+          <p data-i18n="privacy_gdpr_desc">Data handling is designed around GDPR principles, including data minimization and purpose-limited access.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="privacy_regs_title">DORA / NIS2 context</h3>
+          <p data-i18n="privacy_regs_desc">Assessment scope can account for DORA and NIS2 requirements relevant to EU and regional banks and financial institutions.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="privacy_code_title">Your code stays yours</h3>
+          <p data-i18n="privacy_code_desc">Client code is never used to train AI models. Scan artifacts are deleted after each scan.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -2190,7 +2254,7 @@
         disc_note: "Security vulnerabilities found and disclosed by our team",
         disc_label: "Security disclosures",
         disc_meta: "View on HackerOne",
-        banks_note: "These are some of the banks Nemanja primarily works with through Growit.",
+        banks_note: "Leadership experience across Tier-1 and regional banking environments through prior advisory and delivery work.",
         banks_label: "Banking clients",
         banks_prev: "Previous banks",
         banks_next: "Next banks",
@@ -2211,16 +2275,31 @@
         step_3_desc: "Once your team is ready, we rescan the updated code and check that reported vulnerabilities are resolved.",
         step_3_item1: "Independent verification of fixes",
         step_3_item2: "Updated results for a clear handoff",
+        turnaround_title: "Indicative scan and report turnaround",
+        turnaround_desc: "Estimate, not an SLA: 1–2 business days for 100k LOC and 3–5 business days for 500k LOC, starting once complete source-code access is available.",
+        retest_title: "Included verification",
+        retest_desc: "One verification round for originally reported findings after your team applies fixes; additional rounds are scoped separately.",
         guarantee_t: "Our guarantee",
         guarantee_d: "You pay only if we find critical vulnerabilities in your code. If the analysis uncovers none, you pay nothing.",
         access_t: "All we need is access to your source code files.",
         access_d: "Read-only repository access or an exported archive - whichever fits your security policy. No production access. The AI SAST can run entirely on machines your company provides and on your own AI/LLM systems: nothing has to be ours. We only bring the scanner to the table.",
-        cost_calc_title: "Estimate your report cost",
+        cost_calc_title: "Estimate your report cost*",
         cost_calc_desc: "Enter the approximate number of lines in your source code.",
         cost_calc_lines: "Lines of code",
         cost_calc_placeholder: "e.g. 100.000",
         cost_calc_result: "Estimated report cost",
         cost_calc_rate: "Estimate: €0.005 per source line, rounded to the nearest euro. Final pricing is confirmed after reviewing the project scope.",
+        cost_calc_guarantee: "* You are charged only if the scanner finds critical vulnerabilities.",
+        privacy_title: "Security & privacy",
+        privacy_sub: "Confidentiality and data protection are considered throughout the assessment.",
+        privacy_nda_title: "Confidentiality first",
+        privacy_nda_desc: "We can sign an NDA before any source code is shared.",
+        privacy_gdpr_title: "GDPR-conscious handling",
+        privacy_gdpr_desc: "Data handling is designed around GDPR principles, including data minimization and purpose-limited access.",
+        privacy_regs_title: "DORA / NIS2 context",
+        privacy_regs_desc: "Assessment scope can account for DORA and NIS2 requirements relevant to EU and regional banks and financial institutions.",
+        privacy_code_title: "Your code stays yours",
+        privacy_code_desc: "Client code is never used to train AI models. Scan artifacts are deleted after each scan.",
         srv_title: "What the AI SAST finds",
         srv_sub: "100+ vulnerability classes across the stacks banks actually run - from public APIs and auth layers to AI systems and infrastructure.",
         srv_1_t: "Injection & server-side attacks",
@@ -2256,7 +2335,14 @@
         report_page_seo_desc: "See a sample AI SAST report with verified findings, evidence, impact, and remediation guidance. Download the English or Serbian PDF.",
         report_badge: "Sample output",
         report_title: "The report you get",
-        report_sub: "Every scan ends with one self-contained report: prioritized findings and a concrete fix for each one. Here is a quick look - the full sample report is in the PDF.",
+        report_sub: "A clear view of business impact, verified findings, and practical next steps for your security and engineering teams.",
+        report_summary_title: "Executive summary",
+        report_summary_desc: "A CISO-focused overview of key risks and priorities. Board-ready summaries can be included when agreed in scope.",
+        report_evidence_title: "Evidence and scoring",
+        report_evidence_desc: "Prioritized findings with severity, CVSS where applicable, PoC/reproduction steps, impact, and evidence.",
+        report_remediation_title: "Remediation guidance",
+        report_remediation_desc: "Practical fix guidance for each finding. Remediation diffs can be included when agreed in scope.",
+        report_scope_note: "The four-page PDF is an anonymized sample of finding-level output; final report sections vary by agreed scope.",
         report_doc_title: "SAST security report",
         report_anon: "Anonymized real scan",
         report_pdf_cta: "Download the full sample report (PDF)",
@@ -2631,6 +2717,24 @@
     window.addEventListener("resize", () => {
       if (window.innerWidth > 960) setMobileNav(false);
     });
+
+    const navSectionLinks = [...document.querySelectorAll("[data-nav-section]")];
+    const navSectionIds = [...new Set(navSectionLinks.map((link) => link.dataset.navSection))];
+    const navSections = navSectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    function updateActiveNav() {
+      const activeSection = navSections.reduce((active, section) => (
+        section.getBoundingClientRect().top <= window.innerHeight * 0.3 ? section.id : active
+      ), null);
+      navSectionLinks.forEach((link) => {
+        const isActive = link.dataset.navSection === activeSection;
+        if (isActive) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    window.addEventListener("resize", updateActiveNav);
+    window.addEventListener("hashchange", updateActiveNav);
+    updateActiveNav();
 
     const banksGrid = document.getElementById("banksGrid");
     const banksDots = document.getElementById("banksDots");

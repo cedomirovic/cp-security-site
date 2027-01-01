@@ -31,7 +31,7 @@ Cloudflare, DuckDuckGo, Starbucks, Xiaomi. Each name links to the HackerOne prof
 
 ### Banks
 
-These are some of the banks Nemanja primarily works with through Growit.
+Leadership experience across Tier-1 and regional banking environments through prior advisory and delivery work.
 
 AIK Bank, Erste Bank, Gorenjska Bank, KomBank Macedonia, OTP Bank, Priorbank, ProCredit Bank, Raiffeisen Bank Int., Société Générale, UniCredit.
 
@@ -70,7 +70,15 @@ Read-only repository access or an exported archive - whichever fits your securit
 
 ### Report cost estimate
 
-The calculator estimates the report cost at €0.005 per source line, rounded to the nearest euro. Final pricing is confirmed after reviewing the project scope.
+The calculator estimates the report cost at €0.005 per source line, rounded to the nearest euro. Final pricing is confirmed after reviewing the project scope. The client is charged only if the scanner finds critical vulnerabilities.
+
+### Turnaround and retesting
+
+Indicative scan and report turnaround is 1–2 business days for 100k LOC and 3–5 business days for 500k LOC, starting once complete source-code access is available. These are estimates, not an SLA. One verification round is included for originally reported findings after the client's team applies fixes; additional rounds are scoped separately.
+
+### Security and privacy
+
+An NDA can be signed before source code is shared. Data handling is designed around GDPR principles, including data minimization and purpose-limited access. Assessment scope can account for DORA and NIS2 requirements relevant to EU and regional banks and financial institutions. Client code is never used to train AI models, and scan artifacts are deleted after each scan.
 
 ### What the AI SAST finds
 
@@ -111,9 +119,11 @@ The interactive demo replays three scan scenarios: a Node.js/TypeScript web API,
 
 The [separate sample report page](https://cedomirovic.github.io/cp-security-site/report.html) shows an interactive preview of a real anonymized scan and links to the full PDF.
 
+The full engagement report is designed for technical teams and leadership: a CISO-focused summary plus prioritized, evidence-backed findings with severity, CVSS where applicable, reproducible PoC/evidence, impact, and remediation guidance. Board-ready summaries and remediation diffs can be included when agreed in scope. The four-page PDF is an anonymized sample of finding-level output; final sections vary by scope.
+
 Download the full sample report (PDF) - PDF · 4 pages · 0.9 MB: https://cedomirovic.github.io/cp-security-site/assets/reports/sample-report.pdf
 
-Report preview: SAST security report - Anonymized real scan - 2026-12-26
+Report preview: SAST security report - Anonymized real scan - 2027-01-01
 
 - Findings: 716 in 372 groups ≈ 372 fixes
 - High: 13 findings · 12 groups
@@ -212,7 +222,7 @@ Cloudflare, DuckDuckGo, Starbucks, Xiaomi. Svako ime vodi na HackerOne profil: h
 
 ### Banke
 
-Ovo su neke od banaka sa kojima Nemanja prvenstveno sarađuje preko kompanije Growit.
+Iskustvo u vođenju i radu u Tier-1 i regionalnim bankarskim okruženjima kroz prethodni savetodavni rad i isporuku rešenja.
 
 AIK Bank, Erste Bank, Gorenjska Bank, KomBank Macedonia, OTP Bank, Priorbank, ProCredit Bank, Raiffeisen Bank Int., Société Générale, UniCredit.
 
@@ -251,7 +261,15 @@ Pristup repozitorijumu samo za čitanje ili izvezena arhiva - u skladu sa vašom
 
 ### Procena cene izveštaja
 
-Kalkulator procenjuje cenu izveštaja po ceni od 0,005 € po liniji izvornog koda, zaokruženu na najbliži ceo evro. Konačna cena se potvrđuje nakon pregleda obima projekta.
+Kalkulator procenjuje cenu izveštaja po ceni od 0,005 € po liniji izvornog koda, zaokruženu na najbliži ceo evro. Konačna cena se potvrđuje nakon pregleda obima projekta. Naplata se vrši samo ako skener pronađe kritične ranjivosti.
+
+### Vreme izrade i ponovna provera
+
+Okvirno vreme za skeniranje i izveštaj je 1–2 radna dana za 100.000 LOC i 3–5 radnih dana za 500.000 LOC, od trenutka kada je omogućen potpun pristup izvornom kodu. Ovo su procene, ne SLA garancija. Uključena je jedna runda provere prvobitno prijavljenih nalaza nakon što klijent primeni ispravke; dodatne runde se posebno dogovaraju.
+
+### Bezbednost i privatnost
+
+Ugovor o poverljivosti (NDA) možemo da potpišemo pre razmene izvornog koda. Obrada je osmišljena u skladu sa principima GDPR-a, uz minimizaciju podataka i pristupa u skladu sa svrhom. Obim procene može da uzme u obzir zahteve DORA i NIS2 relevantne za banke i finansijske institucije u EU i regionu. Kod klijenata se nikada ne koristi za treniranje AI modela, a artefakti skeniranja brišu se nakon svakog skeniranja.
 
 ### Šta AI SAST pronalazi
 
@@ -284,9 +302,11 @@ Interaktivni demo prikazuje tri scenarija skeniranja: Node.js/TypeScript web API
 
 Zasebna [stranica sa primerom izveštaja](https://cedomirovic.github.io/cp-security-site/report.html?lang=sr) prikazuje interaktivni pregled anonimizovanog skeniranja i linkove ka celom PDF-u.
 
+Kompletan izveštaj procene namenjen je tehničkim timovima i rukovodstvu: sadrži sažetak za CISO-a i prioritetne nalaze potkrepljene dokazima, sa ozbiljnošću, CVSS ocenom kada je primenljiva, ponovljivim PoC/dokazima, uticajem i smernicama za ispravku. Sažeci za upravni odbor i diff-ovi ispravki mogu da se uključe ako se dogovore u okviru obima projekta. PDF od četiri strane je anonimizovan primer prikaza nalaza; konačne sekcije zavise od dogovorenog obima.
+
 Preuzmi ceo primer izveštaja (PDF) - PDF · 4 stranice · 0,9 MB: https://cedomirovic.github.io/cp-security-site/assets/reports/sample-report-sr.pdf
 
-Pregled izveštaja: SAST bezbednosni izveštaj - Anonimizovano stvarno skeniranje - 2026-12-26
+Pregled izveštaja: SAST bezbednosni izveštaj - Anonimizovano stvarno skeniranje - 2027-01-01
 
 - Nalazi: 716 u 372 grupe ≈ 372 ispravke
 - Visoko: 13 nalaza · 12 grupa
