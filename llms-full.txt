@@ -2,9 +2,9 @@
 
 > Complete readable content of the CP Security website in English and Serbian, for AI search engines and LLM retrieval. The canonical source is the website itself.
 
-- Website: https://general-sufficiently-prisoners-federal.trycloudflare.com/
-- English page: https://general-sufficiently-prisoners-federal.trycloudflare.com/
-- Serbian page: https://general-sufficiently-prisoners-federal.trycloudflare.com/?lang=sr
+- Website: https://cedomirovic.github.io/cp-security-site/
+- English page: https://cedomirovic.github.io/cp-security-site/
+- Serbian page: https://cedomirovic.github.io/cp-security-site/?lang=sr
 - Contact: nemanja@growit.tech
 - Languages: English (en), Serbian (sr)
 - Last updated: 2026-12-28
@@ -101,7 +101,7 @@ The interactive demo replays three scan scenarios: a Node.js/TypeScript web API,
 
 Every scan ends with one self-contained report: prioritized findings and a concrete fix for each one. Here is a quick look - the full sample report is in the PDF.
 
-Download the full sample report (PDF) - PDF · 4 pages · 0.9 MB: https://general-sufficiently-prisoners-federal.trycloudflare.com/sample-report.pdf
+Download the full sample report (PDF) - PDF · 4 pages · 0.9 MB: https://cedomirovic.github.io/cp-security-site/sample-report.pdf
 
 Report preview: SAST security report - Anonymized real scan - 2026-12-26
 
@@ -179,8 +179,8 @@ State-of-the-art AI SAST for banks - autonomous source code analysis and remedia
 - HackerOne profile: https://hackerone.com/cujanovic
 - cujanovic.com: https://www.cujanovic.com/
 - nemanjacedomirovic.com: https://nemanjacedomirovic.com/
-- Sample report (English PDF): https://general-sufficiently-prisoners-federal.trycloudflare.com/sample-report.pdf
-- Uzorak izveštaja (Serbian PDF): https://general-sufficiently-prisoners-federal.trycloudflare.com/sample-report-sr.pdf
+- Sample report (English PDF): https://cedomirovic.github.io/cp-security-site/sample-report.pdf
+- Uzorak izveštaja (Serbian PDF): https://cedomirovic.github.io/cp-security-site/sample-report-sr.pdf
 
 ---
 
@@ -266,7 +266,7 @@ Interaktivni demo prikazuje tri scenarija skeniranja: Node.js/TypeScript web API
 
 Svako skeniranje se završava jednim zaokruženim izveštajem: prioritizovani nalazi i konkretna ispravka za svaki od njih. Ovo je brzi pogled - ceo primer izveštaja je u PDF-u.
 
-Preuzmi ceo primer izveštaja (PDF) - PDF · 4 stranice · 0.9 MB: https://general-sufficiently-prisoners-federal.trycloudflare.com/sample-report-sr.pdf
+Preuzmi ceo primer izveštaja (PDF) - PDF · 4 stranice · 0.9 MB: https://cedomirovic.github.io/cp-security-site/sample-report-sr.pdf
 
 Pregled izveštaja: SAST bezbednosni izveštaj - Anonimizovano stvarno skeniranje - 2026-12-26
 
@@ -344,5 +344,5 @@ State-of-the-art AI SAST za banke - autonomna analiza izvornog koda i popravka.
 - HackerOne profil: https://hackerone.com/cujanovic
 - cujanovic.com: https://www.cujanovic.com/
 - nemanjacedomirovic.com: https://nemanjacedomirovic.com/
-- Primer izveštaja (engleski PDF): https://general-sufficiently-prisoners-federal.trycloudflare.com/sample-report.pdf
-- Uzorak izveštaja (srpski PDF): https://general-sufficiently-prisoners-federal.trycloudflare.com/sample-report-sr.pdf
+- Primer izveštaja (engleski PDF): https://cedomirovic.github.io/cp-security-site/sample-report.pdf
+- Uzorak izveštaja (srpski PDF): https://cedomirovic.github.io/cp-security-site/sample-report-sr.pdf

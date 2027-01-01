@@ -56,4 +56,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://general-sufficiently-prisoners-federal.trycloudflare.com/sitemap.xml
+Sitemap: https://cedomirovic.github.io/cp-security-site/sitemap.xml

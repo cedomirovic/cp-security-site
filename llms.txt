@@ -10,8 +10,8 @@ The website is available in English and Serbian.
 
 ## Pages
 
-- [CP Security - English](https://general-sufficiently-prisoners-federal.trycloudflare.com/): AI SAST for banks - source code audit, engagement models, what the AI SAST finds, interactive demo, sample report, founders, and contact form.
-- [CP Security - Serbian / Srpski](https://general-sufficiently-prisoners-federal.trycloudflare.com/?lang=sr): AI SAST za banke - analiza izvornog koda (same content in Serbian).
+- [CP Security - English](https://cedomirovic.github.io/cp-security-site/): AI SAST for banks - source code audit, engagement models, what the AI SAST finds, interactive demo, sample report, founders, and contact form.
+- [CP Security - Serbian / Srpski](https://cedomirovic.github.io/cp-security-site/?lang=sr): AI SAST za banke - analiza izvornog koda (same content in Serbian).
 
 ## Key facts
 
@@ -27,14 +27,14 @@ The website is available in English and Serbian.
 
 ## Sample report
 
-- [Sample security report - English (PDF, 4 pages)](https://general-sufficiently-prisoners-federal.trycloudflare.com/sample-report.pdf): anonymized real scan - 716 findings in 372 groups (13 High, 275 Medium, 381 Low, 47 Info), severity breakdown, top categories, full anatomy of VULN-051, remediation priorities, and how to read the report.
-- [Uzorak bezbednosnog izveštaja - srpski (PDF, 4 stranice)](https://general-sufficiently-prisoners-federal.trycloudflare.com/sample-report-sr.pdf): isti izveštaj na srpskom jeziku.
+- [Sample security report - English (PDF, 4 pages)](https://cedomirovic.github.io/cp-security-site/sample-report.pdf): anonymized real scan - 716 findings in 372 groups (13 High, 275 Medium, 381 Low, 47 Info), severity breakdown, top categories, full anatomy of VULN-051, remediation priorities, and how to read the report.
+- [Uzorak bezbednosnog izveštaja - srpski (PDF, 4 stranice)](https://cedomirovic.github.io/cp-security-site/sample-report-sr.pdf): isti izveštaj na srpskom jeziku.
 
 ## Full content
 
-- [Full site text in English and Serbian (Markdown)](https://general-sufficiently-prisoners-federal.trycloudflare.com/llms-full.txt): complete readable content of the site in both languages for LLM retrieval.
+- [Full site text in English and Serbian (Markdown)](https://cedomirovic.github.io/cp-security-site/llms-full.txt): complete readable content of the site in both languages for LLM retrieval.
 
 ## Optional
 
-- [Sitemap](https://general-sufficiently-prisoners-federal.trycloudflare.com/sitemap.xml)
-- [Robots policy](https://general-sufficiently-prisoners-federal.trycloudflare.com/robots.txt)
+- [Sitemap](https://cedomirovic.github.io/cp-security-site/sitemap.xml)
+- [Robots policy](https://cedomirovic.github.io/cp-security-site/robots.txt)
