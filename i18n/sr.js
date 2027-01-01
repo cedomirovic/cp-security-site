@@ -115,7 +115,7 @@ window.CP_LOCALE_SR = {
     "fnd_sub": "Bez izmišljenih uloga i napumpanih rezultata. Sve što ovde piše o nama možete da proverite u javnim izvorima.",
     "fnd_1_name": "Predrag Ćujanović (@cujanovic)",
     "fnd_1_role": "Bezbednosni istraživač",
-    "fnd_1_bio": "OWASP Srbija Chapter leader. Aktivan u OWASP Srbija i eSecurity nastupima (uključujući SSRF testiranje), rešene HackerOne prijave. Istorijski vezan za ESecurity (u javnim registrima u mirovanju od 2020).",
+    "fnd_1_bio": "Predsednik OWASP Srbija Chapter-a i praktičar ofanzivne bezbednosti specijalizovan za SSRF i bezbednost web aplikacija. Autor široko korišćenih open-source istraživačkih resursa, uključujući SSRF-Testing i repozitorijume sa payload-ovima za uobičajene klase web napada. Prijavio i razrešio ranjivosti preko HackerOne-a za organizacije kao što su DuckDuckGo, Starbucks, Xiaomi i Cloudflare.",
     "fnd_2_name": "Nemanja Ćedomirović (@cedomirovic)",
     "fnd_2_role": "Suosnivač · poslovna strategija i enterprise delivery",
     "fnd_2_bio": "Osnivač Growit-a, konsultantske agencije za agile (2017) čiji su klijenti OTP Bank, Erste Bank, Raiffeisen Bank, A1, Generali i PwC. Suosnivač PHP Srbija, najveće programerske zajednice na Balkanu sa 3.000+ članova, i nominovan za EY Preduzetnika godine 2023. Više od decenije gradi IT kompanije, zajednice i delivery timove.",

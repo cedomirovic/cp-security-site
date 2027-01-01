@@ -142,7 +142,7 @@ No invented roles, no inflated results. Everything we say here can be checked in
 
 Security researcher
 
-OWASP Serbia Chapter leader. Active in OWASP Serbia events and eSecurity talks (including SSRF testing), resolved HackerOne reports across major targets. Associated historically with ESecurity (inactive in public registry since 2020).
+OWASP Serbia Chapter leader and offensive security practitioner specializing in SSRF and web application security. Creator of widely used open-source security research resources, including SSRF-Testing and payload repositories for common web attack classes. Resolved HackerOne reports for organizations including DuckDuckGo, Starbucks, Xiaomi, and Cloudflare.
 
 Links: https://github.com/cujanovic · https://hackerone.com/cujanovic · https://www.cujanovic.com/
 
@@ -306,7 +306,7 @@ Bez izmišljenih uloga i napumpanih rezultata. Sve što ovde piše o nama možet
 
 Bezbednosni istraživač
 
-OWASP Srbija Chapter leader. Aktivan u OWASP Srbija i eSecurity nastupima (uključujući SSRF testiranje), rešene HackerOne prijave. Istorijski vezan za ESecurity (u javnim registrima u mirovanju od 2020).
+Predsednik OWASP Srbija Chapter-a i praktičar ofanzivne bezbednosti specijalizovan za SSRF i bezbednost web aplikacija. Autor široko korišćenih open-source istraživačkih resursa, uključujući SSRF-Testing i repozitorijume sa payload-ovima za uobičajene klase web napada. Prijavio i razrešio ranjivosti preko HackerOne-a za organizacije kao što su DuckDuckGo, Starbucks, Xiaomi i Cloudflare.
 
 Linkovi: https://github.com/cujanovic · https://hackerone.com/cujanovic · https://www.cujanovic.com/
 
