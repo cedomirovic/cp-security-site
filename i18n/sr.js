@@ -17,7 +17,7 @@ window.CP_LOCALE_SR = {
     "cred_4": "Potreban je samo pristup izvornom kodu",
     "disc_note": "Bezbednosne ranjivosti koje je pronašao i prijavio naš tim",
     "disc_meta": "Pogledaj na HackerOne",
-    "banks_note": "Ovo su neke od banaka sa kojima sarađujemo na raznim projektima.",
+    "banks_note": "Ovo su neke od banaka sa kojima Nemanja prvenstveno sarađuje preko kompanije Growit.",
     "banks_prev": "Prethodne banke",
     "banks_next": "Sledeće banke",
     "engage_title": "Jedna usluga. Jasan put do sanacije.",
