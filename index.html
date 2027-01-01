@@ -540,6 +540,10 @@
       margin-bottom: 8px;
     }
 
+    .card h3.title-stack span {
+      display: block;
+    }
+
     .card p {
       font-size: 0.86rem;
       color: var(--text-muted);
@@ -1949,7 +1953,7 @@
               <line x1="17" y1="15" x2="21" y2="15"/>
             </svg>
           </div>
-          <h3 data-i18n="srv_3_t">AI & LLM security</h3>
+          <h3 class="title-stack"><span data-i18n="srv_3_t_l1">AI & LLM</span> <span data-i18n="srv_3_t_l2">security</span></h3>
           <p data-i18n="srv_3_d">OWASP LLM Top 10, MCP server review, prompt-injection boundaries, and tool-abuse paths in your AI features.</p>
           <a href="#scanner" class="card-link" data-i18n="learn_more">Learn more →</a>
         </article>
@@ -2354,7 +2358,8 @@
         srv_1_d: "SQLi, command injection, SSTI, XXE, SSRF, path traversal, and unsafe deserialization across APIs and web apps.",
         srv_2_t: "Broken access control & auth",
         srv_2_d: "IDOR/BOLA, privilege escalation, JWT/OAuth/SAML flaws, hardcoded secrets, and misconfigured BaaS rules.",
-        srv_3_t: "AI & LLM security",
+        srv_3_t_l1: "AI & LLM",
+        srv_3_t_l2: "security",
         srv_3_d: "OWASP LLM Top 10, MCP server review, prompt-injection boundaries, and tool-abuse paths in your AI features.",
         srv_4_t: "Cloud, IaC & smart contracts",
         srv_4_d: "Terraform, Kubernetes, CI/CD, nginx configs, and Solidity/Solana - focused on blast radius and privilege escalation.",
