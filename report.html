@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Sample Security Report | CP Security</title>
+  <meta name="description" id="metaDescription" content="See a sample AI SAST report with verified findings, evidence, impact, and remediation guidance. Download the English or Serbian PDF." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="author" content="CP Security" />
+  <meta name="theme-color" content="#071318" />
+  <link rel="canonical" id="canonicalLink" href="https://cedomirovic.github.io/cp-security-site/report.html" />
+  <link rel="alternate" hreflang="en" href="https://cedomirovic.github.io/cp-security-site/report.html" />
+  <link rel="alternate" hreflang="sr" href="https://cedomirovic.github.io/cp-security-site/report.html?lang=sr" />
+  <link rel="alternate" hreflang="x-default" href="https://cedomirovic.github.io/cp-security-site/report.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CP Security" />
+  <meta property="og:title" id="ogTitle" content="Sample Security Report | CP Security" />
+  <meta property="og:description" id="ogDescription" content="See a sample AI SAST report with verified findings, evidence, impact, and remediation guidance. Download the English or Serbian PDF." />
+  <meta property="og:url" id="ogUrl" content="https://cedomirovic.github.io/cp-security-site/report.html" />
+  <meta property="og:image" id="ogImage" content="https://cedomirovic.github.io/cp-security-site/og-image.png" />
+  <meta property="og:image:secure_url" id="ogImageSecure" content="https://cedomirovic.github.io/cp-security-site/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" id="ogLocale" content="en_US" />
+  <meta property="og:locale:alternate" id="ogLocaleAlt" content="sr_RS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" id="twTitle" content="Sample Security Report | CP Security" />
+  <meta name="twitter:description" id="twDescription" content="See a sample AI SAST report with verified findings, evidence, impact, and remediation guidance. Download the English or Serbian PDF." />
+  <meta name="twitter:url" id="twUrl" content="https://cedomirovic.github.io/cp-security-site/report.html" />
+  <meta name="twitter:image" id="twImage" content="https://cedomirovic.github.io/cp-security-site/og-image.png" />
+  <style>
+    :root {
+      --bg-obsidian: #050a0d;
+      --bg-deep: #071318;
+      --card-border: rgba(90, 155, 173, 0.2);
+      --text-main: #eef5f7;
+      --text-muted: #9eb4bc;
+      --divider: rgba(140, 190, 205, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-width: 320px;
+      background: var(--bg-obsidian);
+      color: var(--text-main);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 100% - 48px); margin: 0 auto; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(5, 10, 13, 0.92);
+      border-bottom: 1px solid var(--divider);
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner {
+      min-height: 68px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.02em; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .home-link { color: #bfe4ef; font-size: 0.9rem; }
+    .home-link:hover { color: #fff; }
+    .lang-switch { display: flex; gap: 4px; }
+    .lang-btn {
+      border: 1px solid var(--card-border);
+      border-radius: 3px;
+      padding: 5px 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .lang-btn.active { color: var(--text-main); border-color: #6ab5cb; }
+    main { padding: 52px 0 76px; }
+    .section-head { max-width: 760px; margin: 0 auto 28px; text-align: center; }
+    .demo-badge {
+      display: inline-flex;
+      margin-bottom: 12px;
+      padding: 4px 11px;
+      border: 1px solid rgba(90, 155, 173, 0.45);
+      border-radius: 3px;
+      background: rgba(55, 109, 130, 0.25);
+      color: #bfe4ef;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    h1 { margin-bottom: 8px; font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.2; }
+    .section-head p { color: var(--text-muted); font-size: 0.95rem; }
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .report-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid #6ab5cb;
+      border-radius: 4px;
+      background: #6ab5cb;
+      color: #051218;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .report-download:hover { filter: brightness(1.1); }
+    .report-download svg { flex: 0 0 auto; }
+    .report-pdf-meta { color: var(--text-muted); font-size: 0.78rem; }
+    .report-window {
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      background: #040c10;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .report-top {
+      min-height: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--divider);
+      background: rgba(9, 26, 33, 0.9);
+    }
+    .report-top-left { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .report-dot { width: 9px; height: 9px; border-radius: 50%; background: #8ee0be; }
+    .report-top strong { font-size: 0.9rem; }
+    .report-tag {
+      padding: 2px 8px;
+      border: 1px solid rgba(90, 155, 173, 0.3);
+      border-radius: 99px;
+      color: #bfe4ef;
+      font-size: 0.67rem;
+    }
+    .report-date { color: var(--text-muted); font: 0.72rem ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .report-body { display: grid; gap: 18px; padding: 20px; }
+    .report-stats { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 10px; }
+    .rstat {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 12px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      background: rgba(9, 26, 33, 0.8);
+    }
+    .rstat-n { font-size: 1.55rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+    .rstat-l { color: #c5dce3; font-size: 0.74rem; font-weight: 600; }
+    .rstat-g { color: var(--text-muted); font-size: 0.7rem; }
+    .rstat-high .rstat-n { color: #f5a524; }
+    .rstat-med .rstat-n { color: #e8c468; }
+    .rstat-low .rstat-n { color: #7aa8ff; }
+    .rstat-info .rstat-n { color: #aab2c2; }
+    .sev-bar { height: 6px; display: flex; gap: 2px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,0.04); }
+    .sev-seg { display: block; height: 100%; }
+    .seg-high { background: #f5a524; }
+    .seg-med { background: #e8c468; }
+    .seg-low { background: #4c8dff; }
+    .seg-info { background: #7b8396; }
+    .report-cols { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 16px; align-items: stretch; }
+    .report-main, .report-side { min-width: 0; }
+    .report-h3 { margin-bottom: 10px; color: #8cc9dc; font-size: 0.8rem; font-weight: 700; }
+    .rchip {
+      display: inline-block;
+      padding: 2px 7px;
+      border: 1px solid rgba(245,165,36,0.4);
+      border-radius: 3px;
+      background: rgba(245,165,36,0.14);
+      color: #ffc46b;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .vchip { display: inline-block; padding: 1px 8px; border: 1px solid rgba(110,205,165,0.5); border-radius: 999px; background: rgba(60,145,115,0.12); color: #8ee0be; font-size: 0.66rem; font-weight: 700; white-space: nowrap; }
+    .finding-card {
+      padding: 18px;
+      border: 1px solid var(--card-border);
+      border-left: 3px solid #f5a524;
+      border-radius: 4px;
+      background: linear-gradient(165deg, rgba(14,40,50,0.75), rgba(6,17,22,0.9));
+    }
+    .finding-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .finding-id, .finding-meta code, .flow-chain code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .finding-id { color: #c5dce3; font-size: 0.78rem; }
+    .finding-title { margin-bottom: 14px; font-size: 0.96rem; line-height: 1.45; }
+    .finding-meta { display: grid; gap: 5px; padding: 10px 12px; margin-bottom: 14px; border: 1px solid var(--divider); border-radius: 4px; background: rgba(4,12,16,0.65); }
+    .fmeta-row { display: grid; grid-template-columns: 92px 1fr; gap: 8px; align-items: baseline; }
+    .f-label { color: #7fa1ad; font-size: 0.68rem; font-weight: 700; }
+    .finding-meta code, .flow-chain code { overflow-wrap: anywhere; padding: 1px 6px; border: 1px solid rgba(90,155,173,0.2); border-radius: 3px; background: rgba(55,109,130,0.16); color: #bfe4ef; font-size: 0.73rem; }
+    .finding-meta code { justify-self: start; }
+    .finding-sec { margin-bottom: 12px; }
+    .finding-sec:last-child { margin-bottom: 0; }
+    .finding-sec .f-label { display: block; margin-bottom: 4px; }
+    .finding-sec p { color: #c7dbe2; font-size: 0.84rem; }
+    .finding-sec p .vchip { margin-right: 4px; }
+    .flow-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .flow-arrow { color: #5f8b99; font-size: 0.75rem; }
+    .finding-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--divider); }
+    .finding-two .finding-sec { margin-bottom: 0; }
+    .finding-fix p { color: var(--text-main); }
+    .report-side { display: flex; flex-direction: column; }
+    .pdf-panel { flex: 1; display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--card-border); border-radius: 4px; background: linear-gradient(165deg, rgba(14,40,50,0.75), rgba(6,17,22,0.9)); }
+    .pdf-panel-head { display: flex; align-items: center; gap: 11px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--divider); }
+    .pdf-panel-icon { width: 38px; height: 38px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(90,155,173,0.35); border-radius: 5px; background: rgba(55,109,130,0.22); color: #6ab5cb; }
+    .pdf-panel-file, .pdf-panel-sub { display: block; }
+    .pdf-panel-file { color: #c5dce3; font: 0.78rem ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .pdf-panel-sub { color: var(--text-muted); font-size: 0.72rem; }
+    .pdf-list { display: grid; gap: 11px; margin-bottom: 18px; color: #c7dbe2; font-size: 0.85rem; list-style: none; }
+    .pdf-list li { position: relative; padding-left: 22px; }
+    .pdf-list li::before { position: absolute; left: 0; color: #6ab5cb; content: "\2713"; font-weight: 700; }
+    .pdf-panel-link { display: inline-flex; align-self: flex-start; margin-top: auto; color: #6ab5cb; font-size: 0.85rem; font-weight: 600; }
+    .pdf-panel-link:hover { color: #a5d8e7; }
+    @media (max-width: 960px) {
+      .report-stats { grid-template-columns: repeat(2, 1fr); }
+      .rstat-total { grid-column: 1 / -1; }
+      .report-cols { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .container { width: calc(100% - 32px); }
+      .nav-right { gap: 10px; }
+      .home-link { font-size: 0.8rem; }
+      main { padding: 36px 0 54px; }
+      .report-body { padding: 14px; }
+      .finding-card { padding: 15px; }
+      .finding-two, .fmeta-row { grid-template-columns: 1fr; }
+      .fmeta-row { gap: 1px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">CP Security</a>
+      <div class="nav-right">
+        <a class="home-link" id="homeLink" href="index.html" data-i18n="back_home">Back to home</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">ENG</button>
+          <button type="button" class="lang-btn" data-lang="sr" aria-pressed="false">SRB</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section id="report">
+        <div class="section-head">
+          <span class="demo-badge" data-i18n="report_badge">Sample output</span>
+          <h1 data-i18n="report_title">The report you get</h1>
+          <p data-i18n="report_sub">Every scan ends with one self-contained report: prioritized findings and a concrete fix for each one. Here is a quick look - the full sample report is in the PDF.</p>
+        </div>
+
+        <div class="report-actions">
+          <a class="report-download" id="reportPdfLink" data-pdf-link href="sample-report.pdf?v=2" download="sample-report.pdf">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+            <span data-i18n="report_pdf_cta">Download the full sample report (PDF)</span>
+          </a>
+          <span class="report-pdf-meta" data-i18n="report_pdf_meta">PDF · 4 pages · 0.9 MB</span>
+        </div>
+
+        <div class="report-window">
+          <div class="report-top">
+            <div class="report-top-left">
+              <span class="report-dot" aria-hidden="true"></span>
+              <strong data-i18n="report_doc_title">SAST security report</strong>
+              <span class="report-tag" data-i18n="report_anon">Anonymized real scan</span>
+            </div>
+            <span class="report-date">2026-12-26</span>
+          </div>
+
+          <div class="report-body">
+            <div class="report-stats">
+              <div class="rstat rstat-total">
+                <span class="rstat-n">716</span>
+                <span class="rstat-l" data-i18n="report_stat_findings">Findings</span>
+                <span class="rstat-g" data-i18n="report_stat_groups">in 372 groups ≈ 372 fixes</span>
+              </div>
+              <div class="rstat rstat-high">
+                <span class="rstat-n">13</span>
+                <span class="rstat-l" data-i18n="report_stat_high">High</span>
+                <span class="rstat-g" data-i18n="report_stat_high_note">13 findings · 12 groups</span>
+              </div>
+              <div class="rstat rstat-med">
+                <span class="rstat-n">275</span>
+                <span class="rstat-l" data-i18n="report_stat_medium">Medium</span>
+                <span class="rstat-g" data-i18n="report_stat_medium_note">275 findings · 144 groups</span>
+              </div>
+              <div class="rstat rstat-low">
+                <span class="rstat-n">381</span>
+                <span class="rstat-l" data-i18n="report_stat_low">Low</span>
+                <span class="rstat-g" data-i18n="report_stat_low_note">381 findings · 190 groups</span>
+              </div>
+              <div class="rstat rstat-info">
+                <span class="rstat-n">47</span>
+                <span class="rstat-l" data-i18n="report_stat_info">Info</span>
+                <span class="rstat-g" data-i18n="report_stat_info_note">47 findings · 26 groups</span>
+              </div>
+            </div>
+
+            <div class="sev-bar" aria-hidden="true">
+              <span class="sev-seg seg-high" style="width: 1.8%"></span>
+              <span class="sev-seg seg-med" style="width: 38.4%"></span>
+              <span class="sev-seg seg-low" style="width: 53.2%"></span>
+              <span class="sev-seg seg-info" style="width: 6.6%"></span>
+            </div>
+
+            <div class="report-cols">
+              <div class="report-main">
+                <h2 class="report-h3" data-i18n="report_anatomy">Anatomy of a finding</h2>
+                <article class="finding-card">
+                  <div class="finding-head">
+                    <span class="rchip high" data-i18n="report_stat_high">High</span>
+                    <strong class="finding-id">VULN-051 · business_logic</strong>
+                    <span class="vchip confirmed" data-i18n="v_confirmed">Confirmed</span>
+                  </div>
+                  <h3 class="finding-title" data-i18n="rf_title">A bank statement with a recognized reference can mark an unpaid invoice fully paid despite a partial or unrelated transaction, then start fulfillment.</h3>
+
+                  <div class="finding-meta">
+                    <div class="fmeta-row"><span class="f-label">CWE</span><code>CWE-841</code></div>
+                    <div class="fmeta-row"><span class="f-label" data-i18n="lbl_file">File</span><code>src/lib/talas.functions.ts:421</code></div>
+                    <div class="fmeta-row"><span class="f-label" data-i18n="lbl_entry">Entry point</span><code>src/lib/talas.functions.ts:398 - matchStatement</code></div>
+                  </div>
+
+                  <div class="finding-sec">
+                    <span class="f-label" data-i18n="lbl_desc">Description</span>
+                    <p data-i18n="rf_desc">The statement importer treats a numeric reference substring as proof of full settlement and omits the amount, direction, and transaction identity checks.</p>
+                  </div>
+                  <div class="finding-sec">
+                    <span class="f-label" data-i18n="lbl_impact">Impact</span>
+                    <p data-i18n="rf_impact">A bank statement containing a recognized reference can mark an unpaid invoice fully paid despite a partial or unrelated transaction, then start fulfillment.</p>
+                  </div>
+                  <div class="finding-sec">
+                    <span class="f-label" data-i18n="lbl_flow">Flow</span>
+                    <div class="flow-chain">
+                      <code>talas.functions.ts:398</code><span class="flow-arrow">→</span>
+                      <code>talas.functions.ts:411</code><span class="flow-arrow">→</span>
+                      <code>talas.functions.ts:421</code><span class="flow-arrow">→</span>
+                      <code>status-emails.server.ts:113</code>
+                    </div>
+                  </div>
+                  <div class="finding-two">
+                    <div class="finding-sec">
+                      <span class="f-label" data-i18n="lbl_adv">Adversarial review</span>
+                      <p><span class="vchip standing" data-i18n="v_standing">Standing</span> <span data-i18n="rf_adv">A second, adversarial review could not disprove the exploit path. Severity kept.</span></p>
+                    </div>
+                    <div class="finding-sec finding-fix">
+                      <span class="f-label" data-i18n="lbl_fix">Remediation</span>
+                      <p data-i18n="rf_fix">Parse structured transactions, match credit direction, currency, and amount to the outstanding obligation, and consume the bank transaction identifier atomically with settlement.</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <aside class="report-side">
+                <h2 class="report-h3" data-i18n="report_full_title">Inside the full PDF</h2>
+                <div class="pdf-panel">
+                  <div class="pdf-panel-head">
+                    <span class="pdf-panel-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
+                    </span>
+                    <span>
+                      <span class="pdf-panel-file" data-pdf-file>sample-report.pdf</span>
+                      <span class="pdf-panel-sub" data-i18n="report_pdf_meta">PDF · 4 pages · 0.9 MB</span>
+                    </span>
+                  </div>
+                  <ul class="pdf-list">
+                    <li data-i18n="report_full_1">Severity breakdown and key numbers</li>
+                    <li data-i18n="report_full_2">Verdicts and top categories across all 372 groups</li>
+                    <li data-i18n="report_full_3">All 13 High findings - 12 groups with file, line, and verdict</li>
+                    <li data-i18n="report_full_4">Full anatomy of VULN-051: description, impact, flow, fix</li>
+                    <li data-i18n="report_full_5">More findings across Medium, Low, and Info</li>
+                    <li data-i18n="report_full_6">Remediation priority, positive patterns, and hardening notes</li>
+                    <li data-i18n="report_full_7">Open verification items to confirm before handover</li>
+                    <li data-i18n="report_full_8">How to read the report: verdicts and groups explained</li>
+                  </ul>
+                  <a class="pdf-panel-link" data-pdf-link href="sample-report.pdf?v=2" download="sample-report.pdf"><span data-i18n="report_pdf_cta2">Download the PDF →</span></a>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="i18n/sr.js?v=3"></script>
+  <script>
+    const reportNodes = [...document.querySelectorAll("[data-i18n]")].map((element) => ({
+      element,
+      key: element.getAttribute("data-i18n"),
+      english: element.textContent
+    }));
+    const reportMeta = {
+      en: {
+        title: "Sample Security Report | CP Security",
+        description: "See a sample AI SAST report with verified findings, evidence, impact, and remediation guidance. Download the English or Serbian PDF.",
+        locale: "en_US",
+        alternateLocale: "sr_RS",
+        reportPdf: "sample-report.pdf",
+        ogImage: "og-image.png"
+      },
+      sr: {
+        title: window.CP_LOCALE_SR.i18n.report_page_seo_title,
+        description: window.CP_LOCALE_SR.i18n.report_page_seo_desc,
+        locale: "sr_RS",
+        alternateLocale: "en_US",
+        reportPdf: "sample-report-sr.pdf",
+        ogImage: "og-image-sr.png"
+      }
+    };
+
+    function applyLang(lang) {
+      const currentLang = lang === "sr" ? "sr" : "en";
+      const meta = reportMeta[currentLang];
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem("site_lang", currentLang); } catch (err) {}
+
+      reportNodes.forEach(({ element, key, english }) => {
+        const translation = currentLang === "sr" ? window.CP_LOCALE_SR.i18n[key] : english;
+        if (translation) element.textContent = translation;
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((button) => {
+        const active = button.dataset.lang === currentLang;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      document.title = meta.title;
+      const setMeta = (id, attr, value) => document.getElementById(id).setAttribute(attr, value);
+      setMeta("metaDescription", "content", meta.description);
+      setMeta("ogTitle", "content", meta.title);
+      setMeta("ogDescription", "content", meta.description);
+      setMeta("twTitle", "content", meta.title);
+      setMeta("twDescription", "content", meta.description);
+      setMeta("ogLocale", "content", meta.locale);
+      setMeta("ogLocaleAlt", "content", meta.alternateLocale);
+
+      const pageUrl = new URL(location.pathname, location.origin);
+      if (currentLang === "sr") pageUrl.searchParams.set("lang", "sr");
+      const pageUrlString = pageUrl.href;
+      const imageUrl = new URL(meta.ogImage, location.href).href;
+      setMeta("canonicalLink", "href", pageUrlString);
+      setMeta("ogUrl", "content", pageUrlString);
+      setMeta("twUrl", "content", pageUrlString);
+      setMeta("ogImage", "content", imageUrl);
+      setMeta("ogImageSecure", "content", imageUrl);
+      setMeta("twImage", "content", imageUrl);
+
+      const homeUrl = new URL("index.html", location.href);
+      if (currentLang === "sr") homeUrl.searchParams.set("lang", "sr");
+      document.getElementById("homeLink").href = homeUrl.href;
+
+      document.querySelectorAll("[data-pdf-link]").forEach((link) => {
+        link.href = meta.reportPdf + "?v=2";
+        link.download = meta.reportPdf;
+      });
+      document.querySelectorAll("[data-pdf-file]").forEach((element) => {
+        element.textContent = meta.reportPdf;
+      });
+
+      const nextUrl = new URL(location.href);
+      if (currentLang === "sr") nextUrl.searchParams.set("lang", "sr");
+      else nextUrl.searchParams.delete("lang");
+      if (nextUrl.href !== location.href) history.replaceState(null, "", nextUrl.href);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((button) => {
+      button.addEventListener("click", () => applyLang(button.dataset.lang));
+    });
+
+    const requestedLang = new URLSearchParams(location.search).get("lang");
+    let storedLang = null;
+    try { storedLang = localStorage.getItem("site_lang"); } catch (err) {}
+    applyLang(requestedLang === "sr" ? "sr" : (storedLang === "sr" ? "sr" : "en"));
+  </script>
+</body>
+</html>

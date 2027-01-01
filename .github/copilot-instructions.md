@@ -9,16 +9,19 @@ There is no package manifest, build step, or framework.
 - Preview locally: `python3 -m http.server 4173`
 - Open: `http://localhost:4173/`
 - Check a route: `curl -I http://localhost:4173/`
+- Sample report: `http://localhost:4173/report.html`
 - Serbian preview: `http://localhost:4173/?lang=sr`
+- Serbian sample report: `http://localhost:4173/report.html?lang=sr`
 
 There is no test suite or lint configuration. Verify changes in a browser at desktop and mobile widths, including both `en` and `sr`, and use browser developer tools to check console and network errors. For a static smoke check, at minimum run the local server and request `/`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, and the changed assets with `curl -I`.
 
 ## Architecture
 
-- `index.html` is the whole application: document metadata, structured data, all CSS, page markup, and the English locale plus runtime JavaScript.
+- `index.html` is the main marketing page: document metadata, structured data, page CSS and markup, and English locale plus runtime JavaScript.
+- `report.html` is the standalone sample report page, with its own report styling, metadata, PDF links, and language-switching runtime.
 - `i18n/sr.js` contains only Serbian locale data (`window.CP_LOCALE_SR`), with `i18n` and `classes` maps; `index.html` loads it before its own inline script and assigns it to `I18N.sr` and `CLASSES.sr`.
-- The page is a single URL with runtime language switching. `?lang=sr` selects Serbian; otherwise the page prefers the stored `site_lang` localStorage value and falls back to English.
-- `LANG_META` maps locale-specific canonical metadata, report PDFs, and Open Graph images.
+- Both pages use runtime language switching. `?lang=sr` selects Serbian; otherwise the page prefers the stored `site_lang` localStorage value and falls back to English.
+- `LANG_META` in `index.html` maps locale-specific canonical metadata and Open Graph images; `report.html` maps the localized report PDFs and its own metadata.
 - Static discovery and crawler files live at the repository root: `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `_headers`, and `.nojekyll`.
 - PDFs and image assets are referenced directly by the page and locale metadata. Keep English and Serbian variants paired when changing reports or social images.
 

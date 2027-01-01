@@ -1,23 +1,25 @@
 # CP Security
 
-> CP Security is an AI SAST for banks: it audits source code like a senior pentester, filters false positives through an adversarial judge, and delivers verified vulnerabilities with exploit proof, concrete fixes, and a full PDF report.
+> CP Security provides AI-assisted source code security assessments for banks and financial institutions. We scan and verify vulnerabilities, deliver a prioritized report with evidence and fix guidance, then rescan after the client's team applies changes.
 
 CP Security was founded by offensive security practitioners Predrag Cujanovic (OWASP Serbia Chapter leader, security researcher) and Nemanja Cedomirovic (co-founder, business strategy and enterprise delivery). The AI SAST covers 100+ vulnerability classes across web/API, auth, BaaS, cloud/IaC, MCP and AI systems, and smart contracts.
 
-Banks choose between two engagement models: AI SAST access (the AI SAST performs the complete analysis and hands the bank's team a prioritized report; the bank's engineers make the changes) or full remediation (CP Security's offensive security engineers fix everything the AI SAST finds, then re-scan to verify). Guarantee: the bank pays only if critical vulnerabilities are found in its code; if none are found, it pays nothing. All that is needed is read-only access to source code files. The AI SAST can run entirely on machines the bank provides and on the bank's own AI/LLM systems - nothing has to be ours; we only bring the scanner to the table.
+The service follows one three-step process: CP Security scans the source code and delivers a prioritized report; the client's engineering team fixes the findings; CP Security rescans the updated code to verify the changes. The report includes evidence, affected files and lines, impact, and fix guidance. The assessment requires read-only repository access or an exported source archive, not production access. Scanning can run on client-provided machines and AI/LLM systems. The guarantee is unchanged: the client pays only if critical vulnerabilities are found; if none are found, there is no charge.
 
 The website is available in English and Serbian.
 
 ## Pages
 
-- [CP Security - English](https://cedomirovic.github.io/cp-security-site/): AI SAST for banks - source code audit, engagement models, what the AI SAST finds, interactive demo, sample report, founders, and contact form.
-- [CP Security - Serbian / Srpski](https://cedomirovic.github.io/cp-security-site/?lang=sr): AI SAST za banke - analiza izvornog koda (same content in Serbian).
+- [CP Security - English](https://cedomirovic.github.io/cp-security-site/): AI-assisted source code security assessment, three-step process, vulnerability coverage, interactive demo, sample report, founders, and contact form.
+- [CP Security - Serbian / Srpski](https://cedomirovic.github.io/cp-security-site/?lang=sr): same service and three-step process in Serbian.
+- [Sample report - English](https://cedomirovic.github.io/cp-security-site/report.html): interactive sample report preview and PDF download.
+- [Primer izveštaja - Srpski](https://cedomirovic.github.io/cp-security-site/report.html?lang=sr): pregled primera izveštaja i preuzimanje PDF-a.
 
 ## Key facts
 
-- Engagement models: "AI SAST access" (we give you the AI SAST - autonomous end-to-end source code analysis, prioritized report, your engineers fix) and "Done for you" (our AI SAST analyzes, our security engineers fix everything, then re-scan to prove the vulnerability is closed).
+- Process: CP Security scans source code and reports verified findings; the client's team fixes them; CP Security rescans to verify the changes.
 - Guarantee: you pay only if we find critical vulnerabilities in your code; if the analysis uncovers none, you pay nothing.
-- Access required: read-only repository access or an exported archive - whichever fits the bank's security policy. No production access. The AI SAST can run entirely on machines the bank provides and on the bank's own AI/LLM systems: nothing has to be ours. We only bring the scanner to the table.
+- Access required: read-only repository access or an exported archive, according to the client's security policy. No production access. The scanner can run on client-provided machines and use the client's AI/LLM systems.
 - Coverage: 100+ vulnerability classes - injection and server-side attacks (SQLi, command injection, SSTI, XXE, SSRF, path traversal, unsafe deserialization), broken access control and auth (IDOR/BOLA, privilege escalation, JWT/OAuth/SAML flaws, hardcoded secrets, misconfigured BaaS rules), AI and LLM security (OWASP LLM Top 10, MCP server review, prompt-injection boundaries, tool-abuse paths), and cloud, IaC and smart contracts (Terraform, Kubernetes, CI/CD, nginx configs, Solidity/Solana).
 - How the AI SAST works: source → sink taint analysis in a read-once pass per file, an adversarial judge gate issuing CONFIRMED, LIKELY, or FALSE POSITIVE verdicts tied to exact lines, and git-SHA-aware cross-scan memory.
 - Report: every scan ends with one self-contained report - prioritized findings with exact file and line, flow, impact, adversarial review, and a concrete fix for each finding.

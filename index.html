@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>AI SAST for Banks - Source Code Audit | CP Security</title>
-  <meta name="description" id="metaDescription" content="CP Security's AI SAST audits bank source code: verified vulnerabilities with exploit proof, concrete fixes, and a full PDF report." />
+  <meta name="description" id="metaDescription" content="We scan source code, deliver a prioritized report for your team to fix, then rescan to verify the changes." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="author" content="CP Security" />
   <meta name="theme-color" content="#071318" />
@@ -20,7 +20,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CP Security" />
   <meta property="og:title" id="ogTitle" content="AI SAST for Banks - Source Code Audit | CP Security" />
-  <meta property="og:description" id="ogDescription" content="CP Security's AI SAST audits bank source code: verified vulnerabilities with exploit proof, concrete fixes, and a full PDF report." />
+  <meta property="og:description" id="ogDescription" content="We scan source code, deliver a prioritized report for your team to fix, then rescan to verify the changes." />
   <meta property="og:url" id="ogUrl" content="https://cedomirovic.github.io/cp-security-site/" />
   <meta property="og:image" id="ogImage" content="https://cedomirovic.github.io/cp-security-site/og-image.png" />
   <meta property="og:image:secure_url" id="ogImageSecure" content="https://cedomirovic.github.io/cp-security-site/og-image.png" />
@@ -32,7 +32,7 @@
   <meta property="og:locale:alternate" id="ogLocaleAlt" content="sr_RS" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" id="twTitle" content="AI SAST for Banks - Source Code Audit | CP Security" />
-  <meta name="twitter:description" id="twDescription" content="CP Security's AI SAST audits bank source code: verified vulnerabilities with exploit proof, concrete fixes, and a full PDF report." />
+  <meta name="twitter:description" id="twDescription" content="We scan source code, deliver a prioritized report for your team to fix, then rescan to verify the changes." />
   <meta name="twitter:url" id="twUrl" content="https://cedomirovic.github.io/cp-security-site/" />
   <meta name="twitter:image" id="twImage" content="https://cedomirovic.github.io/cp-security-site/og-image.png" />
   <meta name="twitter:image:alt" id="twImageAlt" content="CP Security - AI SAST for banks, with a sample confirmed high-severity finding" />
@@ -98,7 +98,7 @@
         "@id": "https://cedomirovic.github.io/cp-security-site/#service",
         "name": "AI SAST for source code security",
         "serviceType": "Source code security audit and SAST",
-        "description": "AI-driven source code analysis that finds real vulnerabilities, filters false positives, and delivers verified findings with concrete fixes. Runs entirely on the client's own machines and AI/LLM systems - only the scanner is brought in.",
+        "description": "AI-assisted source code security assessment: CP Security scans and verifies vulnerabilities, the client's engineering team remediates them, and CP Security rescans to verify the changes.",
         "provider": { "@id": "https://cedomirovic.github.io/cp-security-site/#organization" },
         "audience": {
           "@type": "Audience",
@@ -758,9 +758,6 @@
     }
 
 
-    /* Report preview */
-    #report { border-bottom: 1px solid var(--divider); }
-
     .report-window {
       background: #040c10;
       border: 1px solid var(--card-border);
@@ -1144,8 +1141,12 @@
       .fmeta-row { grid-template-columns: 1fr; gap: 1px; }
     }
 
-    /* Engagement models */
-    .engage-grid { position: relative; }
+    /* Three-step assessment workflow */
+    .engage-grid {
+      position: relative;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
 
     .model-card {
       position: relative;
@@ -1170,18 +1171,25 @@
       background: var(--model-accent);
     }
 
-    .model-sast {
+    .model-scan {
       --model-accent: #6ab5cb;
       --model-accent-soft: rgba(106, 181, 203, 0.14);
       --model-accent-border: rgba(106, 181, 203, 0.38);
       --model-accent-glow: rgba(44, 110, 127, 0.38);
     }
 
-    .model-remediate {
+    .model-fix {
       --model-accent: #f0b45a;
       --model-accent-soft: rgba(240, 180, 90, 0.12);
       --model-accent-border: rgba(240, 180, 90, 0.34);
       --model-accent-glow: rgba(170, 112, 36, 0.3);
+    }
+
+    .model-verify {
+      --model-accent: #8ee0be;
+      --model-accent-soft: rgba(142, 224, 190, 0.12);
+      --model-accent-border: rgba(142, 224, 190, 0.36);
+      --model-accent-glow: rgba(47, 133, 105, 0.3);
     }
 
     .model-head {
@@ -1253,46 +1261,6 @@
       left: 0;
       color: var(--model-accent);
       font-weight: 700;
-    }
-
-    .model-cta {
-      margin-top: auto;
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 18px;
-      border-radius: 4px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: #051218;
-      background: var(--model-accent);
-      border: 1px solid var(--model-accent);
-      transition: filter 0.2s ease, transform 0.2s ease;
-    }
-
-    .model-cta:hover { filter: brightness(1.1); transform: translateY(-1px); }
-
-    .engage-or {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #071318;
-      border: 1px solid rgba(140, 190, 205, 0.32);
-      box-shadow: 0 0 0 4px rgba(5, 10, 13, 0.9);
-      color: var(--text-muted);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      z-index: 2;
-      pointer-events: none;
     }
 
     .guarantee-band {
@@ -1522,7 +1490,7 @@
     .modal-status a:hover { color: #a9f2dd; }
 
     @media (max-width: 960px) {
-      .engage-or { display: none; }
+      .engage-grid { grid-template-columns: 1fr; }
       .banks-grid { grid-template-columns: repeat(2, 1fr); }
       .disc-grid { grid-template-columns: repeat(2, 1fr); }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
@@ -1641,7 +1609,7 @@
       <nav class="nav-links">
         <a href="#engage" data-i18n="nav_engage">How it works</a>
         <a href="#scanner" data-i18n="nav_scanner">The AI SAST</a>
-        <a href="#report" data-i18n="nav_report">Sample report</a>
+        <a href="report.html" data-report-page data-i18n="nav_report">Sample report</a>
         <a href="#founders" data-i18n="nav_founders">Founders</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </nav>
@@ -1657,7 +1625,7 @@
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
       <a href="#engage" data-i18n="nav_engage">How it works</a>
       <a href="#scanner" data-i18n="nav_scanner">The AI SAST</a>
-      <a href="#report" data-i18n="nav_report">Sample report</a>
+      <a href="report.html" data-report-page data-i18n="nav_report">Sample report</a>
       <a href="#founders" data-i18n="nav_founders">Founders</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
     </nav>
@@ -1672,7 +1640,7 @@
     <div class="container hero-content">
       <h1 data-i18n="hero_title">The state-of-the-art AI SAST for banks</h1>
       <p data-i18n="hero_sub">
-        We built an AI SAST that reads your source code like a senior pentester - finding real vulnerabilities, filtering false positives, and telling you exactly what to fix. Take the AI SAST for your team, or let our engineers fix everything it finds.
+        We scan your source code with AI SAST and offensive security expertise to find and verify real vulnerabilities. Your team receives a prioritized report with evidence and fix guidance, makes the changes, and we rescan to verify them.
       </p>
       <button type="button" class="btn-primary" onclick="openModal()" data-i18n="hero_cta">Request source code analysis</button>
 
@@ -1819,64 +1787,73 @@
   <section id="engage" style="border-bottom: 1px solid var(--divider);">
     <div class="container">
       <div class="section-head">
-        <h2 data-i18n="engage_title">Two ways to engage</h2>
-        <p data-i18n="engage_sub">A state-of-the-art AI SAST built by offensive security practitioners. You choose how deep we get involved.</p>
+        <h2 data-i18n="engage_title">One service. A clear path to remediation.</h2>
+        <p data-i18n="engage_sub">We scan your source code and deliver a prioritized report. Your team fixes the findings, then we rescan to verify the changes.</p>
       </div>
 
-      <div class="grid-2 engage-grid">
-        <article class="card model-card model-sast">
+      <div class="grid-3 engage-grid">
+        <article class="card model-card model-scan">
           <div class="model-head">
             <span class="model-badge">
               <span class="model-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="7" y="7" width="10" height="10" rx="2"/>
-                  <rect x="10.5" y="10.5" width="3" height="3" rx="0.5"/>
-                  <line x1="9" y1="3" x2="9" y2="7"/>
-                  <line x1="15" y1="3" x2="15" y2="7"/>
-                  <line x1="9" y1="17" x2="9" y2="21"/>
-                  <line x1="15" y1="17" x2="15" y2="21"/>
-                  <line x1="3" y1="9" x2="7" y2="9"/>
-                  <line x1="3" y1="15" x2="7" y2="15"/>
-                  <line x1="17" y1="9" x2="21" y2="9"/>
-                  <line x1="17" y1="15" x2="21" y2="15"/>
+                  <circle cx="10.8" cy="10.8" r="6.8"/>
+                  <path d="m16 16 4.5 4.5"/>
+                  <path d="M8.2 10.8h5.2M10.8 8.2v5.2"/>
                 </svg>
               </span>
               <span class="model-num">01</span>
             </span>
-            <span class="model-tag" data-i18n="model_1_tag">AI SAST access</span>
+            <span class="model-tag" data-i18n="step_1_tag">Step 1</span>
           </div>
-          <h3 data-i18n="model_1_t">We give you the AI SAST</h3>
-          <p data-i18n="model_1_d">It performs the complete analysis on its own and hands your team a prioritized report of what to fix - your engineers make the changes.</p>
+          <h3 data-i18n="step_1_title">We scan your code</h3>
+          <p data-i18n="step_1_desc">Our AI SAST and security expertise identify and verify vulnerabilities across your source code.</p>
           <ul class="model-list">
-            <li data-i18n="model_1_l1">Autonomous end-to-end source code analysis</li>
-            <li data-i18n="model_1_l2">Exact file, line, and fix guidance for every finding</li>
-            <li data-i18n="model_1_l3">False positives filtered by the adversarial Judge gate</li>
+            <li data-i18n="step_1_item1">Adversarial review filters false positives</li>
+            <li data-i18n="step_1_item2">Findings tied to exact files, lines, and evidence</li>
           </ul>
-          <a href="#contact" class="model-cta" data-i18n="model_1_cta">Request AI SAST access →</a>
         </article>
 
-        <div class="engage-or" aria-hidden="true" data-i18n="engage_or">or</div>
-
-        <article class="card model-card model-remediate">
+        <article class="card model-card model-fix">
           <div class="model-head">
             <span class="model-badge">
               <span class="model-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                  <path d="m14 6 4 4"/>
+                  <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z"/>
                 </svg>
               </span>
               <span class="model-num">02</span>
             </span>
-            <span class="model-tag" data-i18n="model_2_tag">Done for you</span>
+            <span class="model-tag" data-i18n="step_2_tag">Step 2</span>
           </div>
-          <h3 data-i18n="model_2_t">Our AI SAST analyzes, we fix</h3>
-          <p data-i18n="model_2_d">Our AI SAST runs the analysis, and our security engineers fix everything it finds in your codebase - then re-scan to prove the vulnerability is closed.</p>
+          <h3 data-i18n="step_2_title">Your team makes the fixes</h3>
+          <p data-i18n="step_2_desc">Your engineers use the report to prioritize and remediate findings in your own codebase and workflow.</p>
           <ul class="model-list">
-            <li data-i18n="model_2_l1">Everything from the AI SAST model, plus remediation</li>
-            <li data-i18n="model_2_l2">Fixes implemented by offensive security engineers</li>
-            <li data-i18n="model_2_l3">Re-scan verification and a clean report for audit</li>
+            <li data-i18n="step_2_item1">Clear impact, evidence, and fix guidance for each finding</li>
+            <li data-i18n="step_2_item2">Your team stays in control of code changes</li>
           </ul>
-          <a href="#contact" class="model-cta" data-i18n="model_2_cta">Request full remediation →</a>
+        </article>
+
+        <article class="card model-card model-verify">
+          <div class="model-head">
+            <span class="model-badge">
+              <span class="model-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3 5 6v5.5c0 4.4 2.9 8.3 7 9.5 4.1-1.2 7-5.1 7-9.5V6l-7-3Z"/>
+                  <path d="m9 12 2.2 2.2 4.8-5"/>
+                </svg>
+              </span>
+              <span class="model-num">03</span>
+            </span>
+            <span class="model-tag" data-i18n="step_3_tag">Step 3</span>
+          </div>
+          <h3 data-i18n="step_3_title">We verify the changes</h3>
+          <p data-i18n="step_3_desc">Once your team is ready, we rescan the updated code and check that reported vulnerabilities are resolved.</p>
+          <ul class="model-list">
+            <li data-i18n="step_3_item1">Independent verification of fixes</li>
+            <li data-i18n="step_3_item2">Updated results for a clear handoff</li>
+          </ul>
         </article>
       </div>
 
@@ -2033,149 +2010,6 @@
     </div>
   </section>
 
-  <section id="report">
-    <div class="container">
-      <div class="section-head">
-        <span class="demo-badge" data-i18n="report_badge">Sample output</span>
-        <h2 data-i18n="report_title">The report you get</h2>
-        <p data-i18n="report_sub">Every scan ends with one self-contained report: prioritized findings and a concrete fix for each one. Here is a quick look - the full sample report is in the PDF.</p>
-      </div>
-
-      <div class="report-actions">
-        <a class="report-download" id="reportPdfLink" data-pdf-link href="sample-report.pdf?v=2" download="sample-report.pdf">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
-          <span data-i18n="report_pdf_cta">Download the full sample report (PDF)</span>
-        </a>
-        <span class="report-pdf-meta" data-i18n="report_pdf_meta">PDF · 4 pages · 0.9 MB</span>
-      </div>
-
-      <div class="report-window">
-        <div class="report-top">
-          <div class="report-top-left">
-            <span class="report-dot" aria-hidden="true"></span>
-            <strong data-i18n="report_doc_title">SAST security report</strong>
-            <span class="report-tag" data-i18n="report_anon">Anonymized real scan</span>
-          </div>
-          <span class="report-date">2026-12-26</span>
-        </div>
-
-        <div class="report-body">
-          <div class="report-stats">
-            <div class="rstat rstat-total">
-              <span class="rstat-n">716</span>
-              <span class="rstat-l" data-i18n="report_stat_findings">Findings</span>
-              <span class="rstat-g" data-i18n="report_stat_groups">in 372 groups ≈ 372 fixes</span>
-            </div>
-            <div class="rstat rstat-high">
-              <span class="rstat-n">13</span>
-              <span class="rstat-l" data-i18n="report_stat_high">High</span>
-              <span class="rstat-g" data-i18n="report_stat_high_note">13 findings · 12 groups</span>
-            </div>
-            <div class="rstat rstat-med">
-              <span class="rstat-n">275</span>
-              <span class="rstat-l" data-i18n="report_stat_medium">Medium</span>
-              <span class="rstat-g" data-i18n="report_stat_medium_note">275 findings · 144 groups</span>
-            </div>
-            <div class="rstat rstat-low">
-              <span class="rstat-n">381</span>
-              <span class="rstat-l" data-i18n="report_stat_low">Low</span>
-              <span class="rstat-g" data-i18n="report_stat_low_note">381 findings · 190 groups</span>
-            </div>
-            <div class="rstat rstat-info">
-              <span class="rstat-n">47</span>
-              <span class="rstat-l" data-i18n="report_stat_info">Info</span>
-              <span class="rstat-g" data-i18n="report_stat_info_note">47 findings · 26 groups</span>
-            </div>
-          </div>
-
-          <div class="sev-bar" aria-hidden="true">
-            <span class="sev-seg seg-high" style="width: 1.8%"></span>
-            <span class="sev-seg seg-med" style="width: 38.4%"></span>
-            <span class="sev-seg seg-low" style="width: 53.2%"></span>
-            <span class="sev-seg seg-info" style="width: 6.6%"></span>
-          </div>
-
-          <div class="report-cols">
-            <div class="report-main">
-              <h3 class="report-h3" data-i18n="report_anatomy">Anatomy of a finding</h3>
-              <article class="finding-card">
-                <div class="finding-head">
-                  <span class="rchip high" data-i18n="report_stat_high">High</span>
-                  <strong class="finding-id">VULN-051 · business_logic</strong>
-                  <span class="vchip confirmed" data-i18n="v_confirmed">Confirmed</span>
-                </div>
-                <h4 class="finding-title" data-i18n="rf_title">A bank statement with a recognized reference can mark an unpaid invoice fully paid despite a partial or unrelated transaction, then start fulfillment.</h4>
-
-                <div class="finding-meta">
-                  <div class="fmeta-row"><span class="f-label">CWE</span><code>CWE-841</code></div>
-                  <div class="fmeta-row"><span class="f-label" data-i18n="lbl_file">File</span><code>src/lib/talas.functions.ts:421</code></div>
-                  <div class="fmeta-row"><span class="f-label" data-i18n="lbl_entry">Entry point</span><code>src/lib/talas.functions.ts:398 - matchStatement</code></div>
-                </div>
-
-                <div class="finding-sec">
-                  <span class="f-label" data-i18n="lbl_desc">Description</span>
-                  <p data-i18n="rf_desc">The statement importer treats a numeric reference substring as proof of full settlement and omits the amount, direction, and transaction identity checks.</p>
-                </div>
-
-                <div class="finding-sec">
-                  <span class="f-label" data-i18n="lbl_impact">Impact</span>
-                  <p data-i18n="rf_impact">A bank statement containing a recognized reference can mark an unpaid invoice fully paid despite a partial or unrelated transaction, then start fulfillment.</p>
-                </div>
-
-                <div class="finding-sec">
-                  <span class="f-label" data-i18n="lbl_flow">Flow</span>
-                  <div class="flow-chain">
-                    <code>talas.functions.ts:398</code><span class="flow-arrow">→</span>
-                    <code>talas.functions.ts:411</code><span class="flow-arrow">→</span>
-                    <code>talas.functions.ts:421</code><span class="flow-arrow">→</span>
-                    <code>status-emails.server.ts:113</code>
-                  </div>
-                </div>
-
-                <div class="finding-two">
-                  <div class="finding-sec">
-                    <span class="f-label" data-i18n="lbl_adv">Adversarial review</span>
-                    <p><span class="vchip standing" data-i18n="v_standing">Standing</span> <span data-i18n="rf_adv">A second, adversarial review could not disprove the exploit path. Severity kept.</span></p>
-                  </div>
-                  <div class="finding-sec finding-fix">
-                    <span class="f-label" data-i18n="lbl_fix">Remediation</span>
-                    <p data-i18n="rf_fix">Parse structured transactions, match credit direction, currency, and amount to the outstanding obligation, and consume the bank transaction identifier atomically with settlement.</p>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <aside class="report-side">
-              <h3 class="report-h3" data-i18n="report_full_title">Inside the full PDF</h3>
-              <div class="pdf-panel">
-                <div class="pdf-panel-head">
-                  <span class="pdf-panel-icon" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
-                  </span>
-                  <span>
-                    <span class="pdf-panel-file" data-pdf-file>sample-report.pdf</span>
-                    <span class="pdf-panel-sub" data-i18n="report_pdf_meta">PDF · 4 pages · 0.9 MB</span>
-                  </span>
-                </div>
-                <ul class="pdf-list">
-                  <li data-i18n="report_full_1">Severity breakdown and key numbers</li>
-                  <li data-i18n="report_full_2">Verdicts and top categories across all 372 groups</li>
-                  <li data-i18n="report_full_3">All 13 High findings - 12 groups with file, line, and verdict</li>
-                  <li data-i18n="report_full_4">Full anatomy of VULN-051: description, impact, flow, fix</li>
-                  <li data-i18n="report_full_5">More findings across Medium, Low, and Info</li>
-                  <li data-i18n="report_full_6">Remediation priority, positive patterns, and hardening notes</li>
-                  <li data-i18n="report_full_7">Open verification items to confirm before handover</li>
-                  <li data-i18n="report_full_8">How to read the report: verdicts and groups explained</li>
-                </ul>
-                <a class="pdf-panel-link" data-pdf-link href="sample-report.pdf?v=2" download="sample-report.pdf"><span data-i18n="report_pdf_cta2">Download the PDF →</span></a>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="founders">
     <div class="container">
       <div class="section-head">
@@ -2217,12 +2051,12 @@
       <div>
         <h2 style="font-size: 1.7rem; margin-bottom: 10px;" data-i18n="posture_title">From source code to closed findings.</h2>
         <p style="color: var(--text-muted); font-size: 0.94rem;" data-i18n="posture_sub">
-          Give us access to your source files - on your machines and AI/LLM systems if you prefer. The AI SAST analyzes, verifies, and reports, and if you choose full remediation, our engineers fix what it finds.
+          We scan your source code and give your team a prioritized report with evidence and practical fix guidance. Your engineers make the changes; we rescan the updated code to verify the findings are resolved.
         </p>
         <ul class="checklist">
           <li data-i18n="chk_1">Every finding backed by file path, line number, and proof of exploitability</li>
           <li data-i18n="chk_2">Adversarial Judge gate removes false positives before they reach your team</li>
-          <li data-i18n="chk_3">Prioritized fix guidance - or fixes we implement and re-scan</li>
+          <li data-i18n="chk_3">Your team fixes findings; we rescan and verify the changes</li>
         </ul>
       </div>
 
@@ -2239,8 +2073,8 @@
 
   <section class="cta-band" id="contact">
     <div class="container">
-      <h2 data-i18n="cta_title">See what the AI SAST finds in your code.</h2>
-      <p data-i18n="cta_sub">All it takes to start is access to your source code files. The AI SAST can run on machines your company provides and on your own AI/LLM systems - nothing has to be ours. Tell us your stack and preferred engagement model.</p>
+      <h2 data-i18n="cta_title">Get a clear report and verified fixes.</h2>
+      <p data-i18n="cta_sub">Share your source code and technology stack. We scan it, your team remediates the findings, and we verify the fixes in an updated scan. No production access is required.</p>
       <button type="button" class="btn-primary" onclick="openModal()" data-i18n="cta_btn">Request source code analysis</button>
     </div>
   </section>
@@ -2250,14 +2084,14 @@
       <div class="footer-grid">
         <div>
           <strong style="color: var(--text-main); display: block; margin-bottom: 8px;" data-i18n="brand_name">CP Security</strong>
-          <p data-i18n="footer_about">State-of-the-art AI SAST for banks - autonomous source code analysis and remediation.</p>
+          <p data-i18n="footer_about">AI-assisted source code security assessments, prioritized reports, and independent fix verification.</p>
         </div>
         <div class="footer-col">
           <h4 data-i18n="nav_services">Services</h4>
           <ul>
             <li><a href="#engage" data-i18n="nav_engage">How it works</a></li>
             <li><a href="#scanner" data-i18n="nav_scanner">The AI SAST</a></li>
-            <li><a href="#report" data-i18n="nav_report">Sample report</a></li>
+            <li><a href="report.html" data-report-page data-i18n="nav_report">Sample report</a></li>
             <li><a href="#services" data-i18n="srv_title">What the AI SAST finds</a></li>
           </ul>
         </div>
@@ -2292,7 +2126,7 @@
   <div class="modal-backdrop" id="auditModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <h3 id="modalTitle" data-i18n="modal_title">Request source code analysis</h3>
-      <p data-i18n="modal_sub">Share your stack, repository size, and preferred model - AI SAST access or full remediation. The AI SAST can run on your machines and AI/LLM systems.</p>
+      <p data-i18n="modal_sub">Tell us about your technology stack and repository size. We scan your code, your team fixes the findings, and we rescan to verify the changes.</p>
       <form id="auditForm" onsubmit="submitAudit(event)">
         <input type="hidden" name="access_key" value="2d581a05-50e7-4061-ba67-b65eb5ee1391" />
         <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -2301,8 +2135,8 @@
           <input id="fEmail" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="security@company.com" />
         </div>
         <div class="field">
-          <label for="fScope" data-i18n="lbl_scope">Stack, repo size & engagement model</label>
-          <textarea id="fScope" name="message" rows="3" required maxlength="2000" data-i18n-placeholder="lbl_scope_ph" placeholder="Web API + mobile backend, ~300k LOC, AI SAST access / full remediation..."></textarea>
+          <label for="fScope" data-i18n="lbl_scope">Technology stack and repository size</label>
+          <textarea id="fScope" name="message" rows="3" required maxlength="2000" data-i18n-placeholder="lbl_scope_ph" placeholder="Web API + mobile backend, ~300k LOC, PHP / Node.js / Terraform..."></textarea>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn-ghost" onclick="closeModal()" data-i18n="btn_cancel">Cancel</button>
@@ -2313,7 +2147,7 @@
     </div>
   </div>
 
-  <script src="i18n/sr.js?v=2"></script>
+  <script src="i18n/sr.js?v=3"></script>
   <script>
     const I18N = {
       en: {
@@ -2326,7 +2160,7 @@
         nav_cta: "Request analysis",
         nav_menu: "Menu",
         hero_title: "The state-of-the-art AI SAST for banks",
-        hero_sub: "We built an AI SAST that reads your source code like a senior pentester - finding real vulnerabilities, filtering false positives, and telling you exactly what to fix. Take the AI SAST for your team, or let our engineers fix everything it finds.",
+        hero_sub: "We scan your source code with AI SAST and offensive security expertise to find and verify real vulnerabilities. Your team receives a prioritized report with evidence and fix guidance, makes the changes, and we rescan to verify them.",
         hero_cta: "Request source code analysis",
         cred_2: "HackerOne disclosures (DuckDuckGo, Starbucks, Xiaomi, Cloudflare)",
         cred_3: "AI SAST · 100+ vulnerability classes",
@@ -2336,23 +2170,23 @@
         banks_note: "These are some of the banks we work with on various projects.",
         banks_prev: "Previous banks",
         banks_next: "Next banks",
-        engage_title: "Two ways to engage",
-        engage_sub: "A state-of-the-art AI SAST built by offensive security practitioners. You choose how deep we get involved.",
-        engage_or: "or",
-        model_1_tag: "AI SAST access",
-        model_1_t: "We give you the AI SAST",
-        model_1_d: "It performs the complete analysis on its own and hands your team a prioritized report of what to fix - your engineers make the changes.",
-        model_1_l1: "Autonomous end-to-end source code analysis",
-        model_1_l2: "Exact file, line, and fix guidance for every finding",
-        model_1_l3: "False positives filtered by the adversarial Judge gate",
-        model_1_cta: "Request AI SAST access →",
-        model_2_tag: "Done for you",
-        model_2_t: "Our AI SAST analyzes, we fix",
-        model_2_d: "Our AI SAST runs the analysis, and our security engineers fix everything it finds in your codebase - then re-scan to prove the vulnerability is closed.",
-        model_2_l1: "Everything from the AI SAST model, plus remediation",
-        model_2_l2: "Fixes implemented by offensive security engineers",
-        model_2_l3: "Re-scan verification and a clean report for audit",
-        model_2_cta: "Request full remediation →",
+        engage_title: "One service. A clear path to remediation.",
+        engage_sub: "We scan your source code and deliver a prioritized report. Your team fixes the findings, then we rescan to verify the changes.",
+        step_1_tag: "Step 1",
+        step_1_title: "We scan your code",
+        step_1_desc: "Our AI SAST and security expertise identify and verify vulnerabilities across your source code.",
+        step_1_item1: "Adversarial review filters false positives",
+        step_1_item2: "Findings tied to exact files, lines, and evidence",
+        step_2_tag: "Step 2",
+        step_2_title: "Your team makes the fixes",
+        step_2_desc: "Your engineers use the report to prioritize and remediate findings in your own codebase and workflow.",
+        step_2_item1: "Clear impact, evidence, and fix guidance for each finding",
+        step_2_item2: "Your team stays in control of code changes",
+        step_3_tag: "Step 3",
+        step_3_title: "We verify the changes",
+        step_3_desc: "Once your team is ready, we rescan the updated code and check that reported vulnerabilities are resolved.",
+        step_3_item1: "Independent verification of fixes",
+        step_3_item2: "Updated results for a clear handoff",
         guarantee_t: "Our guarantee",
         guarantee_d: "You pay only if we find critical vulnerabilities in your code. If the analysis uncovers none, you pay nothing.",
         access_t: "All we need is access to your source code files.",
@@ -2385,6 +2219,9 @@
         flt_cloud: "Cloud, IaC & MCP",
         flt_ai: "OWASP LLM Top 10",
         nav_report: "Sample report",
+        back_home: "Back to home",
+        report_page_seo_title: "Sample Security Report | CP Security",
+        report_page_seo_desc: "See a sample AI SAST report with verified findings, evidence, impact, and remediation guidance. Download the English or Serbian PDF.",
         report_badge: "Sample output",
         report_title: "The report you get",
         report_sub: "Every scan ends with one self-contained report: prioritized findings and a concrete fix for each one. Here is a quick look - the full sample report is in the PDF.",
@@ -2435,20 +2272,20 @@
         fnd_2_name: "Nemanja Cedomirovic (@cedomirovic)",
         fnd_2_role: "Co-founder · business strategy & enterprise delivery",
         fnd_2_bio: "Founder of Growit, an agile consulting agency (2017) whose clients include OTP Bank, Erste Bank, Raiffeisen Bank, A1, Generali, and PwC. Co-founder of PHP Serbia, the largest programming community in the Balkans with 3,000+ members, and EY Entrepreneur of the Year 2023 nominee. Over a decade building IT companies, communities, and delivery teams.",
-        posture_title: "From source code to closed findings.",
-        posture_sub: "Give us access to your source files - on your machines and AI/LLM systems if you prefer. The AI SAST analyzes, verifies, and reports, and if you choose full remediation, our engineers fix what it finds.",
+        posture_title: "From source code to verified fixes.",
+        posture_sub: "We scan your source code and give your team a prioritized report with evidence and practical fix guidance. Your engineers make the changes; we rescan the updated code to verify the findings are resolved.",
         chk_1: "Every finding backed by file path, line number, and proof of exploitability",
         chk_2: "Adversarial Judge gate removes false positives before they reach your team",
-        chk_3: "Prioritized fix guidance - or fixes we implement and re-scan",
-        cta_title: "See what the AI SAST finds in your code.",
-        cta_sub: "All it takes to start is access to your source code files. The AI SAST can run on machines your company provides and on your own AI/LLM systems - nothing has to be ours. Tell us your stack and preferred engagement model.",
+        chk_3: "Your team fixes findings; we rescan and verify the changes",
+        cta_title: "Get a clear report and verified fixes.",
+        cta_sub: "Share your source code and technology stack. We scan it, your team remediates the findings, and we verify the fixes in an updated scan. No production access is required.",
         cta_btn: "Request source code analysis",
-        footer_about: "State-of-the-art AI SAST for banks - autonomous source code analysis and remediation.",
+        footer_about: "AI-assisted source code security assessments, prioritized reports, and independent fix verification.",
         modal_title: "Request source code analysis",
-        modal_sub: "Share your stack, repository size, and preferred model - AI SAST access or full remediation. The AI SAST can run on your machines and AI/LLM systems.",
+        modal_sub: "Tell us about your technology stack and repository size. We scan your code, your team fixes the findings, and we rescan to verify the changes.",
         lbl_email: "Work email",
-        lbl_scope: "Stack, repo size & engagement model",
-        lbl_scope_ph: "Web API + mobile backend, ~300k LOC, AI SAST access / full remediation...",
+        lbl_scope: "Technology stack and repository size",
+        lbl_scope_ph: "Web API + mobile backend, ~300k LOC, PHP / Node.js / Terraform...",
         footer_loc: "Belgrade / remote",
         btn_cancel: "Cancel",
         btn_send: "Send request",
@@ -2458,7 +2295,7 @@
         modal_mailto: "Open your email app with this message prefilled",
         mail_subject: "New source code analysis request - CP Security",
         seo_title: "AI SAST for Banks - Source Code Audit | CP Security",
-        seo_desc: "CP Security's AI SAST audits bank source code: verified vulnerabilities with exploit proof, concrete fixes, and a full PDF report.",
+        seo_desc: "We scan source code, deliver a prioritized report for your team to fix, then rescan to verify the changes.",
         seo_image_alt: "CP Security - AI SAST for banks, with a sample confirmed high-severity finding"
       }
     };
@@ -2479,8 +2316,8 @@
     }
 
     const LANG_META = {
-      en: { ogLocale: "en_US", ogLocaleAlt: "sr_RS", reportPdf: "sample-report.pdf", ogImage: "og-image.png" },
-      sr: { ogLocale: "sr_RS", ogLocaleAlt: "en_US", reportPdf: "sample-report-sr.pdf", ogImage: "og-image-sr.png" }
+      en: { ogLocale: "en_US", ogLocaleAlt: "sr_RS", ogImage: "og-image.png" },
+      sr: { ogLocale: "sr_RS", ogLocaleAlt: "en_US", ogImage: "og-image-sr.png" }
     };
 
     const SCENARIOS = {
@@ -2664,13 +2501,8 @@
         btn.classList.toggle("active", btn.dataset.lang === currentLang);
       });
 
-      const pdfFile = langMeta.reportPdf;
-      document.querySelectorAll("[data-pdf-link]").forEach((link) => {
-        link.setAttribute("href", pdfFile + "?v=2");
-        link.setAttribute("download", pdfFile);
-      });
-      document.querySelectorAll("[data-pdf-file]").forEach((el) => {
-        el.textContent = pdfFile;
+      document.querySelectorAll("[data-report-page]").forEach((link) => {
+        link.setAttribute("href", isSr ? "report.html?lang=sr" : "report.html");
       });
 
       renderClassDetail();
