@@ -33,7 +33,7 @@ DuckDuckGo, Starbucks, Xiaomi, Cloudflare. Each name links to the HackerOne prof
 
 These are some of the banks Nemanja primarily works with through Growit.
 
-AIK Bank, Erste Bank, OTP Bank, ProCredit Bank, Raiffeisen Bank Int., Société Générale, UniCredit, Komercijalna Banka Macedonia, NLB, Gorenjska Banka Slovenia.
+AIK Bank, Erste Bank, OTP Bank, ProCredit Bank, Raiffeisen Bank Int., Société Générale, UniCredit, KomBank Macedonica, Priorbank, Gorenjska Bank.
 
 ### One service. A clear path to remediation.
 
@@ -210,7 +210,7 @@ DuckDuckGo, Starbucks, Xiaomi, Cloudflare. Svako ime vodi na HackerOne profil: h
 
 Ovo su neke od banaka sa kojima Nemanja prvenstveno sarađuje preko kompanije Growit.
 
-AIK Bank, Erste Bank, OTP Bank, ProCredit Bank, Raiffeisen Bank Int., Société Générale, UniCredit, Komercijalna Banka Macedonia, NLB, Gorenjska Banka Slovenia.
+AIK Bank, Erste Bank, OTP Bank, ProCredit Bank, Raiffeisen Bank Int., Société Générale, UniCredit, KomBank Macedonica, Priorbank, Gorenjska Bank.
 
 ### Jedna usluga. Jasan put do sanacije.
 
