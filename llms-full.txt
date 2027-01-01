@@ -31,7 +31,7 @@ DuckDuckGo, Starbucks, Cloudflare. Each name links to the HackerOne profile: htt
 
 These are some of the banks we work with on various projects.
 
-AIK Bank, Erste Bank, OTP Bank, ProCredit Bank, Raiffeisen Bank Int., Société Générale, UniCredit, Komercijalna Banka Macedonia, NLB, Gorenjska Banka.
+AIK Bank, Erste Bank, OTP Bank, ProCredit Bank, Raiffeisen Bank Int., Société Générale, UniCredit, Komercijalna Banka Macedonia, NLB, Gorenjska Banka Slovenia.
 
 ### Two ways to engage
 
@@ -203,7 +203,7 @@ DuckDuckGo, Starbucks, Cloudflare. Svako ime vodi na HackerOne profil: https://h
 
 Ovo su neke od banaka sa kojima sarađujemo na raznim projektima.
 
-AIK Bank, Erste Bank, OTP Bank, ProCredit Bank, Raiffeisen Bank Int., Société Générale, UniCredit, Komercijalna Banka Macedonia, NLB, Gorenjska Banka.
+AIK Bank, Erste Bank, OTP Bank, ProCredit Bank, Raiffeisen Bank Int., Société Générale, UniCredit, Komercijalna Banka Macedonia, NLB, Gorenjska Banka Slovenia.
 
 ### Dva načina saradnje
 
