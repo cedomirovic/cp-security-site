@@ -17,7 +17,6 @@
 
 We built an AI SAST that reads your source code like a senior pentester - finding real vulnerabilities, filtering false positives, and telling you exactly what to fix. Take the AI SAST for your team, or let our engineers fix everything it finds.
 
-- OWASP Serbia Chapter leader
 - HackerOne disclosures (DuckDuckGo, Starbucks, Cloudflare)
 - AI SAST · 100+ vulnerability classes
 - Only source code access required
@@ -141,9 +140,9 @@ No invented roles, no inflated results. Everything we say here can be checked in
 
 #### Predrag Cujanovic (@cujanovic)
 
-OWASP Serbia Chapter leader · security researcher
+Security researcher
 
-Active in OWASP Serbia events and eSecurity talks (including SSRF testing), resolved HackerOne reports across major targets. Associated historically with ESecurity (inactive in public registry since 2020).
+OWASP Serbia Chapter leader. Active in OWASP Serbia events and eSecurity talks (including SSRF testing), resolved HackerOne reports across major targets. Associated historically with ESecurity (inactive in public registry since 2020).
 
 Links: https://github.com/cujanovic · https://hackerone.com/cujanovic · https://www.cujanovic.com/
 
@@ -190,7 +189,6 @@ State-of-the-art AI SAST for banks - autonomous source code analysis and remedia
 
 Napravili smo AI SAST koji čita vaš izvorni kod kao iskusan pentester - pronalazi stvarne ranjivosti, filtrira lažne pozitive i tačno kaže šta da popravite. Uzmite AI SAST za svoj tim ili prepustite našim inženjerima da poprave sve što pronađe.
 
-- OWASP Srbija Chapter leader
 - HackerOne prijave (DuckDuckGo, Starbucks, Cloudflare)
 - AI SAST · 100+ klasa ranjivosti
 - Potreban je samo pristup izvornom kodu
@@ -306,9 +304,9 @@ Bez izmišljenih uloga i napumpanih rezultata. Sve što ovde piše o nama možet
 
 #### Predrag Ćujanović (@cujanovic)
 
-OWASP Srbija Chapter leader · security researcher
+Bezbednosni istraživač
 
-Aktivan u OWASP Srbija i eSecurity nastupima (uključujući SSRF testiranje), rešene HackerOne prijave. Istorijski vezan za ESecurity (u javnim registrima u mirovanju od 2020).
+OWASP Srbija Chapter leader. Aktivan u OWASP Srbija i eSecurity nastupima (uključujući SSRF testiranje), rešene HackerOne prijave. Istorijski vezan za ESecurity (u javnim registrima u mirovanju od 2020).
 
 Linkovi: https://github.com/cujanovic · https://hackerone.com/cujanovic · https://www.cujanovic.com/
 
