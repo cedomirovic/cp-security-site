@@ -19,7 +19,7 @@
 
 We scan your source code with AI SAST and offensive security expertise to find and verify real vulnerabilities. Your team receives a prioritized report with evidence and fix guidance, makes the changes, and we rescan to verify them.
 
-- HackerOne disclosures (DuckDuckGo, Starbucks, Xiaomi, Cloudflare)
+- HackerOne disclosures (Cloudflare, DuckDuckGo, Starbucks, Xiaomi)
 - AI SAST · 100+ vulnerability classes
 - Only source code access required
 
@@ -27,13 +27,13 @@ Call to action: Request source code analysis.
 
 ### Security vulnerabilities found and disclosed by our team
 
-DuckDuckGo, Starbucks, Xiaomi, Cloudflare. Each name links to the HackerOne profile: https://hackerone.com/cujanovic
+Cloudflare, DuckDuckGo, Starbucks, Xiaomi. Each name links to the HackerOne profile: https://hackerone.com/cujanovic
 
 ### Banks
 
 These are some of the banks Nemanja primarily works with through Growit.
 
-AIK Bank, Erste Bank, OTP Bank, ProCredit Bank, Raiffeisen Bank Int., Société Générale, UniCredit, KomBank Macedonica, Priorbank, Gorenjska Bank.
+AIK Bank, Erste Bank, Gorenjska Bank, KomBank Macedonia, OTP Bank, Priorbank, ProCredit Bank, Raiffeisen Bank Int., Société Générale, UniCredit.
 
 ### One service. A clear path to remediation.
 
@@ -68,6 +68,10 @@ You pay only if we find critical vulnerabilities in your code. If the analysis u
 
 Read-only repository access or an exported archive - whichever fits your security policy. No production access. The AI SAST can run entirely on machines your company provides and on your own AI/LLM systems: nothing has to be ours. We only bring the scanner to the table.
 
+### Report cost estimate
+
+The calculator estimates the report cost at €0.005 per source line, rounded to the nearest euro. Final pricing is confirmed after reviewing the project scope.
+
 ### What the AI SAST finds
 
 100+ vulnerability classes across the stacks banks actually run - from public APIs and auth layers to AI systems and infrastructure.
@@ -77,9 +81,9 @@ Read-only repository access or an exported archive - whichever fits your securit
 - AI & LLM security: OWASP LLM Top 10, MCP server review, prompt-injection boundaries, and tool-abuse paths in your AI features.
 - Cloud, IaC & smart contracts: Terraform, Kubernetes, CI/CD, nginx configs, and Solidity/Solana - focused on blast radius and privilege escalation.
 
-Vulnerability knowledge bases (interactive filter on the page):
+Vulnerability classes (interactive filter on the page):
 
-- All (100+): 100+ vulnerability knowledge bases - Covers Web/API, Auth/JWT/OAuth, BaaS (Supabase/Firebase), SSRF, Terraform/K8s/nginx, MCP servers, OWASP LLM Top 10, and Solidity/Solana.
+- All (100+): 100+ vulnerability classes - Covers Web/API, Auth/JWT/OAuth, BaaS (Supabase/Firebase), SSRF, Terraform/K8s/nginx, MCP servers, OWASP LLM Top 10, and Solidity/Solana.
 - Injection & SSRF: Injection & server-side attacks - SQLi, RCE/command injection, SSTI, XXE, SSRF, path traversal, prototype pollution, and deserialization.
 - Auth & access: Access control, auth & BaaS - IDOR/BOLA, privilege escalation, JWT/OAuth/OIDC/SAML flaws, hardcoded secrets, and Supabase/Firebase rules.
 - Cloud, IaC & MCP: Cloud, IaC, nginx & MCP - Terraform, CloudFormation, Kubernetes, Docker/CI-CD, nginx configs, subdomain takeover, and MCP security.
@@ -107,7 +111,7 @@ The interactive demo replays three scan scenarios: a Node.js/TypeScript web API,
 
 The [separate sample report page](https://cedomirovic.github.io/cp-security-site/report.html) shows an interactive preview of a real anonymized scan and links to the full PDF.
 
-Download the full sample report (PDF) - PDF · 4 pages · 0.9 MB: https://cedomirovic.github.io/cp-security-site/sample-report.pdf
+Download the full sample report (PDF) - PDF · 4 pages · 0.9 MB: https://cedomirovic.github.io/cp-security-site/assets/reports/sample-report.pdf
 
 Report preview: SAST security report - Anonymized real scan - 2026-12-26
 
@@ -149,7 +153,7 @@ No invented roles, no inflated results. Everything we say here can be checked in
 
 Security researcher
 
-OWASP Serbia Chapter leader and offensive security practitioner specializing in SSRF and web application security. Creator of widely used open-source security research resources, including SSRF-Testing and payload repositories for common web attack classes. Resolved HackerOne reports for organizations including DuckDuckGo, Starbucks, Xiaomi, and Cloudflare.
+OWASP Serbia Chapter leader and offensive security practitioner specializing in SSRF and web application security. Creator of widely used open-source security research resources, including SSRF-Testing and payload repositories for common web attack classes. Resolved HackerOne reports for organizations including Cloudflare, DuckDuckGo, Starbucks, and Xiaomi.
 
 Links: https://github.com/cujanovic · https://hackerone.com/cujanovic · https://www.cujanovic.com/
 
@@ -157,11 +161,11 @@ Links: https://github.com/cujanovic · https://hackerone.com/cujanovic · https:
 
 Co-founder · business strategy & enterprise delivery
 
-Founder of Growit, an agile consulting agency (2017) whose clients include OTP Bank, Erste Bank, Raiffeisen Bank, A1, Generali, and PwC. Co-founder of PHP Serbia, the largest programming community in the Balkans with 3,000+ members, and EY Entrepreneur of the Year 2023 nominee. Over a decade building IT companies, communities, and delivery teams.
+Founder of Growit, an agile consulting agency (2017) whose clients include A1, Erste Bank, Generali, OTP Bank, PwC, and Raiffeisen Bank. Co-founder of PHP Serbia, the largest programming community in the Balkans with 3,000+ members, and EY Entrepreneur of the Year 2023 nominee. Over a decade building IT companies, communities, and delivery teams.
 
 Link: https://nemanjacedomirovic.com/
 
-### From source code to closed findings.
+### From source code to verified fixes.
 
 We scan your source code and give your team a prioritized report with evidence and practical fix guidance. Your engineers make the changes; we rescan the updated code to verify the findings are resolved.
 
@@ -169,7 +173,7 @@ We scan your source code and give your team a prioritized report with evidence a
 - Adversarial Judge gate removes false positives before they reach your team
 - Your team fixes findings; we rescan and verify the changes
 
-### See what the AI SAST finds in your code.
+### Get a clear report and verified fixes.
 
 Share your source code and technology stack. We scan it, your team remediates the findings, and we verify the fixes in an updated scan. No production access is required.
 
@@ -185,18 +189,18 @@ AI-assisted source code security assessments, prioritized reports, and independe
 - HackerOne profile: https://hackerone.com/cujanovic
 - cujanovic.com: https://www.cujanovic.com/
 - nemanjacedomirovic.com: https://nemanjacedomirovic.com/
-- Sample report (English PDF): https://cedomirovic.github.io/cp-security-site/sample-report.pdf
-- Uzorak izveštaja (Serbian PDF): https://cedomirovic.github.io/cp-security-site/sample-report-sr.pdf
+- Sample report (English PDF): https://cedomirovic.github.io/cp-security-site/assets/reports/sample-report.pdf
+- Uzorak izveštaja (Serbian PDF): https://cedomirovic.github.io/cp-security-site/assets/reports/sample-report-sr.pdf
 
 ---
 
 ## Srpski
 
-### State-of-the-art AI SAST za banke
+### Vrhunski AI SAST za banke
 
-Napravili smo AI SAST koji čita vaš izvorni kod kao iskusan pentester - pronalazi stvarne ranjivosti, filtrira lažne pozitive i tačno kaže šta da popravite. Uzmite AI SAST za svoj tim ili prepustite našim inženjerima da poprave sve što pronađe.
+Skeniramo vaš izvorni kod pomoću AI SAST-a i stručnosti u ofanzivnoj bezbednosti kako bismo pronašli i proverili stvarne ranjivosti. Vaš tim dobija izveštaj sa prioritetima, dokazima i smernicama za ispravku, primenjuje izmene, a mi ponovo skeniramo kod da proverimo da li su ranjivosti otklonjene.
 
-- HackerOne prijave (DuckDuckGo, Starbucks, Xiaomi, Cloudflare)
+- HackerOne prijave (Cloudflare, DuckDuckGo, Starbucks, Xiaomi)
 - AI SAST · 100+ klasa ranjivosti
 - Potreban je samo pristup izvornom kodu
 
@@ -204,17 +208,17 @@ Poziv na akciju: Zatraži analizu izvornog koda.
 
 ### Bezbednosne ranjivosti koje je pronašao i prijavio naš tim
 
-DuckDuckGo, Starbucks, Xiaomi, Cloudflare. Svako ime vodi na HackerOne profil: https://hackerone.com/cujanovic
+Cloudflare, DuckDuckGo, Starbucks, Xiaomi. Svako ime vodi na HackerOne profil: https://hackerone.com/cujanovic
 
 ### Banke
 
 Ovo su neke od banaka sa kojima Nemanja prvenstveno sarađuje preko kompanije Growit.
 
-AIK Bank, Erste Bank, OTP Bank, ProCredit Bank, Raiffeisen Bank Int., Société Générale, UniCredit, KomBank Macedonica, Priorbank, Gorenjska Bank.
+AIK Bank, Erste Bank, Gorenjska Bank, KomBank Macedonia, OTP Bank, Priorbank, ProCredit Bank, Raiffeisen Bank Int., Société Générale, UniCredit.
 
 ### Jedna usluga. Jasan put do sanacije.
 
-Skeniramo vaš izvorni kod i dostavljamo prioritizovan izveštaj. Vaš tim otklanja nalaze, a mi ponovo skeniramo kod da proverimo izmene.
+Skeniramo vaš izvorni kod i dostavljamo izveštaj sa prioritetima. Vaš tim otklanja nalaze, a mi ponovo skeniramo kod da proverimo izmene.
 
 #### Korak 1 - Skeniramo vaš kod
 
@@ -241,9 +245,13 @@ Kada vaš tim bude spreman, ponovo skeniramo izmenjeni kod i proveravamo da li s
 
 Plaćate samo ako pronađemo kritične ranjivosti u vašem kodu. Ako ih analiza ne pronađe, ne plaćate ništa.
 
-### Potreban nam je samo pristup vašim source code fajlovima.
+### Potreban nam je samo pristup datotekama vašeg izvornog koda.
 
-Read-only pristup repozitorijumu ili izvezena arhiva - kako vam već odgovara politici bezbednosti. Bez pristupa produkciji. AI SAST može da radi u potpunosti na mašinama koje obezbedi vaša kompanija i na vašim sopstvenim AI/LLM sistemima: ništa ne mora da bude naše. Na sto donosimo samo skener.
+Pristup repozitorijumu samo za čitanje ili izvezena arhiva - u skladu sa vašom bezbednosnom politikom. Pristup produkcionom okruženju nije potreban. AI SAST može u potpunosti da radi na računarima koje obezbedi vaša kompanija i uz korišćenje vaših AI/LLM sistema; ništa ne mora da bude naše. Mi obezbeđujemo samo skener.
+
+### Procena cene izveštaja
+
+Kalkulator procenjuje cenu izveštaja po ceni od 0,005 € po liniji izvornog koda, zaokruženu na najbliži ceo evro. Konačna cena se potvrđuje nakon pregleda obima projekta.
 
 ### Šta AI SAST pronalazi
 
@@ -254,17 +262,17 @@ Read-only pristup repozitorijumu ili izvezena arhiva - kako vam već odgovara po
 - AI i LLM bezbednost: OWASP LLM Top 10, pregled MCP servera, granice prompt injectiona i zloupotreba alata u vašim AI funkcionalnostima.
 - Cloud, IaC i pametni ugovori: Terraform, Kubernetes, CI/CD, nginx konfiguracije i Solidity/Solana - sa fokusom na domet napada i eskalaciju privilegija.
 
-Baze znanja o ranjivostima (interaktivni filter na stranici):
+Baze klasa ranjivosti (interaktivni filter na stranici):
 
-- Sve (100+): 100+ baza znanja o ranjivostima - Pokriva Web/API, Auth/JWT/OAuth, BaaS (Supabase/Firebase), SSRF, Terraform/K8s/nginx, MCP servere, OWASP LLM Top 10 i Solidity/Solana.
+- Sve (100+): 100+ klasa ranjivosti - Pokriva Web/API, Auth/JWT/OAuth, BaaS (Supabase/Firebase), SSRF, Terraform/K8s/nginx, MCP servere, OWASP LLM Top 10 i Solidity/Solana.
 - Injection i SSRF: Injection i serverski napadi - SQLi, RCE/command injection, SSTI, XXE, SSRF, path traversal, prototype pollution i deserialization.
-- Auth i pristup: Kontrola pristupa, Auth i BaaS - IDOR/BOLA, eskalacija privilegija, JWT/OAuth/OIDC/SAML propusti, hardkodovane tajne i Supabase/Firebase pravila.
+- Autentifikacija i kontrola pristupa: Kontrola pristupa, autentifikacija i BaaS - IDOR/BOLA, eskalacija privilegija, JWT/OAuth/OIDC/SAML propusti, hardkodovane tajne i Supabase/Firebase pravila.
 - Cloud, IaC i MCP: Cloud, IaC, Nginx i MCP - Terraform, CloudFormation, Kubernetes, Docker/CI-CD, nginx konfiguracije, subdomain takeover i MCP bezbednost.
 - OWASP LLM Top 10: Prompt injection, nebezbedna obrada izlaza, prekomerna autonomija, RAG/vector slabosti i trovanje LLM konfiguracije.
 
 ### Unutar AI SAST-a (interaktivni demo)
 
-Engine AI SAST-a napravljen je da smanji šum klasičnih SAST alata i halucinacije nevođenih LLM-ova.
+AI SAST je osmišljen da smanji broj lažnih alarma tipičnih za klasične SAST alate i halucinacije LLM-ova bez jasnog usmeravanja.
 
 - Source → sink taint analiza: Jednokratni prolaz po fajlu uz proveru izvora, sanitizera i rizičnih sinkova kroz 100+ klasa.
 - Adversarial judge kapija: Drugo mišljenje sa CONFIRMED, LIKELY ili FALSE POSITIVE presudama vezanim za tačne linije.
@@ -276,7 +284,7 @@ Interaktivni demo prikazuje tri scenarija skeniranja: Node.js/TypeScript web API
 
 Zasebna [stranica sa primerom izveštaja](https://cedomirovic.github.io/cp-security-site/report.html?lang=sr) prikazuje interaktivni pregled anonimizovanog skeniranja i linkove ka celom PDF-u.
 
-Preuzmi ceo primer izveštaja (PDF) - PDF · 4 stranice · 0.9 MB: https://cedomirovic.github.io/cp-security-site/sample-report-sr.pdf
+Preuzmi ceo primer izveštaja (PDF) - PDF · 4 stranice · 0,9 MB: https://cedomirovic.github.io/cp-security-site/assets/reports/sample-report-sr.pdf
 
 Pregled izveštaja: SAST bezbednosni izveštaj - Anonimizovano stvarno skeniranje - 2026-12-26
 
@@ -284,7 +292,7 @@ Pregled izveštaja: SAST bezbednosni izveštaj - Anonimizovano stvarno skeniranj
 - Visoko: 13 nalaza · 12 grupa
 - Srednje: 275 nalaza · 144 grupe
 - Nisko: 381 nalaz · 190 grupa
-- Info: 47 nalaza · 26 grupa
+- Informativno: 47 nalaza · 26 grupa
 
 #### Anatomija jednog nalaza: VULN-051 · business_logic - Visoko - Potvrđeno
 
@@ -296,17 +304,17 @@ Izvod iz banke sa prepoznatom referencom može da označi neplaćen račun kao u
 - Opis: Uvoz izvoda tretira podnisku numeričke reference kao dokaz pune naplate i preskače provere iznosa, smera i identiteta transakcije.
 - Uticaj: Izvod iz banke sa prepoznatom referencom može da označi neplaćen račun kao u potpunosti plaćen i pored delimične ili nepovezane transakcije, a zatim pokrene isporuku.
 - Tok: talas.functions.ts:398 → talas.functions.ts:411 → talas.functions.ts:421 → status-emails.server.ts:113
-- Adversarialna provera: Ostaje - Druga, adversarialna provera nije uspela da opovrgne putanju eksploatacije. Ozbiljnost ostaje.
-- Ispravka: Parsirajte strukturisane transakcije, uparite smer kredita, valutu i iznos sa neizmirenom obavezom i atomski konzumirajte identifikator bankovne transakcije prilikom naplate.
+- Adversarialna provera: Ostaje na snazi - Druga, nezavisna provera nije uspela da opovrgne putanju eksploatacije. Ozbiljnost nalaza ostaje nepromenjena.
+- Ispravka: Parsirajte strukturisane transakcije, proverite da li se smer uplate, valuta i iznos podudaraju sa neizmirenom obavezom i osigurajte da se identifikator bankovne transakcije upotrebi samo jednom u istoj atomskoj operaciji kojom se evidentira naplata.
 
 #### Unutar celog PDF-a
 
 - Pregled ozbiljnosti i ključni brojevi
-- Presude i vodeće kategorije kroz svih 372 grupe
+- Presude i glavne kategorije nalaza u svih 372 grupe
 - Svih 13 visokih nalaza - 12 grupa sa fajlom, linijom i presudom
 - Kompletna anatomija VULN-051: opis, uticaj, tok, ispravka
-- Još nalaza iz Medium, Low i Info nivoa
-- Prioritet ispravki, pozitivni obrasci i hardening napomene
+- Još nalaza srednjeg, niskog i informativnog nivoa
+- Prioriteti za ispravke, pozitivni obrasci i preporuke za dodatno jačanje bezbednosti
 - Otvorene stavke za proveru pre primopredaje
 - Kako čitati izveštaj: objašnjenje presuda i grupa
 
@@ -318,41 +326,41 @@ Bez izmišljenih uloga i napumpanih rezultata. Sve što ovde piše o nama možet
 
 Bezbednosni istraživač
 
-Predsednik OWASP Srbija Chapter-a i praktičar ofanzivne bezbednosti specijalizovan za SSRF i bezbednost web aplikacija. Autor široko korišćenih open-source istraživačkih resursa, uključujući SSRF-Testing i repozitorijume sa payload-ovima za uobičajene klase web napada. Prijavio i razrešio ranjivosti preko HackerOne-a za organizacije kao što su DuckDuckGo, Starbucks, Xiaomi i Cloudflare.
+Predsednik OWASP Srbija Chapter-a i praktičar ofanzivne bezbednosti specijalizovan za SSRF i bezbednost web aplikacija. Autor široko korišćenih open-source istraživačkih resursa, uključujući SSRF-Testing i repozitorijume sa payload-ovima za uobičajene klase web napada. Prijavio i razrešio ranjivosti preko HackerOne-a za organizacije kao što su Cloudflare, DuckDuckGo, Starbucks i Xiaomi.
 
 Linkovi: https://github.com/cujanovic · https://hackerone.com/cujanovic · https://www.cujanovic.com/
 
 #### Nemanja Ćedomirović (@cedomirovic)
 
-Suosnivač · poslovna strategija i enterprise delivery
+Suosnivač · poslovna strategija i isporuka rešenja za velike kompanije
 
-Osnivač Growit-a, konsultantske agencije za agile (2017) čiji su klijenti OTP Bank, Erste Bank, Raiffeisen Bank, A1, Generali i PwC. Suosnivač PHP Srbija, najveće programerske zajednice na Balkanu sa 3.000+ članova, i nominovan za EY Preduzetnika godine 2023. Više od decenije gradi IT kompanije, zajednice i delivery timove.
+Osnivač Growit-a, agilne konsultantske agencije iz 2017. godine, čiji su klijenti A1, Erste Bank, Generali, OTP Bank, PwC i Raiffeisen Bank. Suosnivač PHP Srbija, najveće programerske zajednice na Balkanu sa više od 3.000 članova, i nominovan za EY Preduzetnika godine 2023. Više od decenije gradi IT kompanije, zajednice i timove za isporuku projekata.
 
 Link: https://nemanjacedomirovic.com/
 
-### Od izvornog koda do rešenih nalaza.
+### Od izvornog koda do proverenih ispravki.
 
-Skeniramo vaš izvorni kod i dostavljamo timu prioritizovan izveštaj sa dokazima i praktičnim smernicama za ispravku. Vaši inženjeri primenjuju izmene; mi ponovo skeniramo izmenjeni kod i proveravamo da li su nalazi otklonjeni.
+Skeniramo vaš izvorni kod i dostavljamo timu izveštaj sa prioritetima, dokazima i praktičnim smernicama za ispravku. Vaši inženjeri primenjuju izmene; mi ponovo skeniramo izmenjeni kod i proveravamo da li su nalazi otklonjeni.
 
 - Svaki nalaz potkrepljen putanjom fajla, brojem linije i dokazom eksploatabilnosti
 - Adversarial Judge kapija uklanja lažne pozitive pre nego što stignu do vašeg tima
 - Vaš tim otklanja nalaze; mi ponovo skeniramo kod i proveravamo izmene
 
-### Pogledajte šta AI SAST pronalazi u vašem kodu.
+### Jasan izveštaj i proverene ispravke.
 
 Pošaljite nam izvorni kod i informacije o tehnologijama koje koristite. Mi skeniramo kod, vaš tim otklanja nalaze, a mi proveravamo ispravke ponovnim skeniranjem. Pristup produkciji nije potreban.
 
-Kontakt: nemanja@growit.tech · Beograd / remote
+Kontakt: nemanja@growit.tech · Beograd / rad na daljinu
 
 Polja forme za zahtev: poslovni e-mail, tehnologije i veličina repozitorijuma.
 
 ### Footer
 
-Bezbednosna analiza izvornog koda uz AI, prioritizovani izveštaji i nezavisna provera ispravki.
+Bezbednosna analiza izvornog koda uz AI, izveštaji sa prioritetima i nezavisna provera ispravki.
 
 - GitHub @cujanovic: https://github.com/cujanovic
 - HackerOne profil: https://hackerone.com/cujanovic
 - cujanovic.com: https://www.cujanovic.com/
 - nemanjacedomirovic.com: https://nemanjacedomirovic.com/
-- Primer izveštaja (engleski PDF): https://cedomirovic.github.io/cp-security-site/sample-report.pdf
-- Uzorak izveštaja (srpski PDF): https://cedomirovic.github.io/cp-security-site/sample-report-sr.pdf
+- Primer izveštaja (engleski PDF): https://cedomirovic.github.io/cp-security-site/assets/reports/sample-report.pdf
+- Uzorak izveštaja (srpski PDF): https://cedomirovic.github.io/cp-security-site/assets/reports/sample-report-sr.pdf

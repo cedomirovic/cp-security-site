@@ -23,7 +23,7 @@ There is no test suite or lint configuration. Verify changes in a browser at des
 - Both pages use runtime language switching. `?lang=sr` selects Serbian; otherwise the page prefers the stored `site_lang` localStorage value and falls back to English.
 - `LANG_META` in `index.html` maps locale-specific canonical metadata and Open Graph images; `report.html` maps the localized report PDFs and its own metadata.
 - Static discovery and crawler files live at the repository root: `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `_headers`, and `.nojekyll`.
-- PDFs and image assets are referenced directly by the page and locale metadata. Keep English and Serbian variants paired when changing reports or social images.
+- Image assets live in `assets/images/`; paired English and Serbian report PDFs live in `assets/reports/`. Keep locale variants paired when changing reports or social images.
 
 ## Repository conventions
 

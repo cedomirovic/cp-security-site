@@ -31,6 +31,8 @@ Then open `http://localhost:4173/`. To preview Serbian, visit `http://localhost:
 - `index.html` — homepage, styles, English copy, and language-switching logic.
 - `report.html` — standalone sample report page.
 - `i18n/sr.js` — Serbian translations.
+- `assets/images/` — founder portraits, Open Graph images, and the Apple touch icon.
+- `assets/reports/` — English and Serbian sample report PDFs.
 - `llms.txt` and `llms-full.txt` — concise and expanded crawler/AI-readable site information.
 - `robots.txt`, `sitemap.xml`, and `_headers` — crawler discovery, sitemap, and hosting headers.
 
