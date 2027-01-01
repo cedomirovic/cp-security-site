@@ -1,0 +1,2821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; frame-src 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>AI SAST for Banks - Source Code Audit | CP Security</title>
+  <meta name="description" id="metaDescription" content="CP Security's AI SAST audits bank source code: verified vulnerabilities with exploit proof, concrete fixes, and a full PDF report." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="author" content="CP Security" />
+  <meta name="theme-color" content="#071318" />
+  <link rel="canonical" id="canonicalLink" href="https://general-sufficiently-prisoners-federal.trycloudflare.com/" />
+  <link rel="alternate" hreflang="en" href="https://general-sufficiently-prisoners-federal.trycloudflare.com/" />
+  <link rel="alternate" hreflang="sr" href="https://general-sufficiently-prisoners-federal.trycloudflare.com/?lang=sr" />
+  <link rel="alternate" hreflang="x-default" href="https://general-sufficiently-prisoners-federal.trycloudflare.com/" />
+  <link rel="alternate" type="text/markdown" href="https://general-sufficiently-prisoners-federal.trycloudflare.com/llms.txt" title="CP Security - llms.txt" />
+  <link rel="image_src" id="imageSrc" href="https://general-sufficiently-prisoners-federal.trycloudflare.com/og-image.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CP Security" />
+  <meta property="og:title" id="ogTitle" content="AI SAST for Banks - Source Code Audit | CP Security" />
+  <meta property="og:description" id="ogDescription" content="CP Security's AI SAST audits bank source code: verified vulnerabilities with exploit proof, concrete fixes, and a full PDF report." />
+  <meta property="og:url" id="ogUrl" content="https://general-sufficiently-prisoners-federal.trycloudflare.com/" />
+  <meta property="og:image" id="ogImage" content="https://general-sufficiently-prisoners-federal.trycloudflare.com/og-image.png" />
+  <meta property="og:image:secure_url" id="ogImageSecure" content="https://general-sufficiently-prisoners-federal.trycloudflare.com/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" id="ogImageAlt" content="CP Security - AI SAST for banks, with a sample confirmed high-severity finding" />
+  <meta property="og:locale" id="ogLocale" content="en_US" />
+  <meta property="og:locale:alternate" id="ogLocaleAlt" content="sr_RS" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" id="twTitle" content="AI SAST for Banks - Source Code Audit | CP Security" />
+  <meta name="twitter:description" id="twDescription" content="CP Security's AI SAST audits bank source code: verified vulnerabilities with exploit proof, concrete fixes, and a full PDF report." />
+  <meta name="twitter:url" id="twUrl" content="https://general-sufficiently-prisoners-federal.trycloudflare.com/" />
+  <meta name="twitter:image" id="twImage" content="https://general-sufficiently-prisoners-federal.trycloudflare.com/og-image.png" />
+  <meta name="twitter:image:alt" id="twImageAlt" content="CP Security - AI SAST for banks, with a sample confirmed high-severity finding" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://general-sufficiently-prisoners-federal.trycloudflare.com/#organization",
+        "name": "CP Security",
+        "url": "https://general-sufficiently-prisoners-federal.trycloudflare.com/",
+        "logo": "https://general-sufficiently-prisoners-federal.trycloudflare.com/apple-touch-icon.png",
+        "description": "AI SAST and source code analysis for banks, built by offensive security practitioners.",
+        "founder": [
+          {
+            "@type": "Person",
+            "name": "Predrag Cujanovic",
+            "jobTitle": "OWASP Serbia Chapter leader, security researcher",
+            "url": "https://www.cujanovic.com/",
+            "sameAs": [
+              "https://www.cujanovic.com/",
+              "https://github.com/cujanovic",
+              "https://hackerone.com/cujanovic"
+            ]
+          },
+          {
+            "@type": "Person",
+            "name": "Nemanja Cedomirovic",
+            "jobTitle": "Co-founder",
+            "url": "https://nemanjacedomirovic.com/",
+            "sameAs": [
+              "https://nemanjacedomirovic.com/"
+            ]
+          }
+        ],
+        "sameAs": [
+          "https://www.cujanovic.com/",
+          "https://github.com/cujanovic",
+          "https://hackerone.com/cujanovic",
+          "https://nemanjacedomirovic.com/"
+        ],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "email": "nemanja@growit.tech",
+            "availableLanguage": ["en", "sr"]
+          }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://general-sufficiently-prisoners-federal.trycloudflare.com/#website",
+        "url": "https://general-sufficiently-prisoners-federal.trycloudflare.com/",
+        "name": "CP Security",
+        "inLanguage": ["en", "sr"],
+        "publisher": { "@id": "https://general-sufficiently-prisoners-federal.trycloudflare.com/#organization" }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://general-sufficiently-prisoners-federal.trycloudflare.com/#service",
+        "name": "AI SAST for source code security",
+        "serviceType": "Source code security audit and SAST",
+        "description": "AI-driven source code analysis that finds real vulnerabilities, filters false positives, and delivers verified findings with concrete fixes. Runs entirely on the client's own machines and AI/LLM systems - only the scanner is brought in.",
+        "provider": { "@id": "https://general-sufficiently-prisoners-federal.trycloudflare.com/#organization" },
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Banks and financial institutions"
+        },
+        "areaServed": "Worldwide",
+        "availableLanguage": ["en", "sr"]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23071318%22/%3E%3Cpath d=%22M16 5L8.5 8.3V14c0 4.8 3.1 9.1 7.5 10.6 4.4-1.5 7.5-5.8 7.5-10.6V8.3L16 5Z%22 fill=%22%230d2c36%22 stroke=%22%236ab5cb%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M12.8 14.7l2.2 2.2 4.4-4.6%22 fill=%22none%22 stroke=%22%23eef5f7%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg-obsidian: #050a0d;
+      --bg-deep: #071318;
+      --teal-glow: #0f3d47;
+      --teal-accent: #2c6e7f;
+      --btn-steel: #376d82;
+      --btn-steel-hover: #43839c;
+      --card-bg: rgba(9, 26, 33, 0.78);
+      --card-border: rgba(90, 155, 173, 0.2);
+      --text-main: #eef5f7;
+      --text-muted: #9eb4bc;
+      --divider: rgba(140, 190, 205, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-obsidian);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 10, 13, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover { color: var(--text-main); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 36px;
+      padding: 0;
+      background: transparent;
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      color: var(--text-main);
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .nav-toggle:hover { border-color: rgba(140, 190, 205, 0.45); }
+
+    .nav-burger {
+      position: relative;
+      display: block;
+      width: 18px;
+      height: 14px;
+    }
+
+    .nav-burger span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.18s ease, opacity 0.18s ease, top 0.18s ease;
+    }
+
+    .nav-burger span:nth-child(1) { top: 0; }
+    .nav-burger span:nth-child(2) { top: 6px; }
+    .nav-burger span:nth-child(3) { top: 12px; }
+
+    .nav-toggle.open .nav-burger span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+    .nav-toggle.open .nav-burger span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open .nav-burger span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+
+    .mobile-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      padding: 6px 24px 14px;
+      background: #050a0d;
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    .mobile-nav a {
+      padding: 12px 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav a:hover, .mobile-nav a:focus { color: var(--text-main); }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      overflow: hidden;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--btn-steel);
+      color: #fff;
+    }
+
+    .hero {
+      position: relative;
+      padding: 96px 0 84px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 15%, rgba(28, 92, 108, 0.42), transparent 70%),
+        linear-gradient(180deg, #07141a 0%, #050a0d 100%);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .wave-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--btn-steel);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 11px 24px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary:hover { background: var(--btn-steel-hover); }
+    .btn-primary:disabled { opacity: 0.65; cursor: default; }
+
+    .cred-strip {
+      position: relative;
+      z-index: 2;
+      margin-top: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .cred-pill {
+      font-size: 0.78rem;
+      color: #c5dce3;
+      background: rgba(11, 32, 40, 0.75);
+      border: 1px solid var(--card-border);
+      padding: 6px 12px;
+      border-radius: 3px;
+    }
+
+    /* Banks strip */
+    .banks-band {
+      padding: 36px 0;
+      background: rgba(7, 19, 24, 0.72);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .banks-note {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .banks-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .banks-carousel { position: relative; }
+    .banks-controls { display: none; }
+
+    .bank-logo-card {
+      background: rgba(9, 26, 33, 0.78);
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      padding: 14px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #dcebf0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .bank-mark {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      border-radius: 4px;
+      background: rgba(55, 109, 130, 0.22);
+      border: 1px solid rgba(90, 155, 173, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Disclosures strip (above banks) */
+    .disc-band {
+      padding: 28px 0 30px;
+      background: rgba(5, 15, 20, 0.78);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .disc-note {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .disc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .disc-link-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      background: rgba(9, 26, 33, 0.78);
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      padding: 14px 18px;
+      min-height: 78px;
+      text-decoration: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .disc-link-card:hover {
+      border-color: rgba(106, 181, 203, 0.55);
+      background: rgba(13, 36, 45, 0.9);
+    }
+
+    .disc-link-card:focus-visible {
+      outline: 2px solid #6ab5cb;
+      outline-offset: 2px;
+      border-color: rgba(106, 181, 203, 0.55);
+    }
+
+    .disc-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .disc-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #8cc9dc;
+      line-height: 1.3;
+    }
+
+    section { padding: 72px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 42px;
+    }
+
+    .section-head h2 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      padding: 22px;
+    }
+
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      background: rgba(55, 109, 130, 0.22);
+      border: 1px solid rgba(90, 155, 173, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      color: #7cc0d4;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .founder-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .founder-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(90, 155, 173, 0.45);
+      flex: 0 0 64px;
+      background: rgba(55, 109, 130, 0.22);
+    }
+
+    .founder-head h3 {
+      margin-bottom: 4px;
+    }
+
+    .founder-head .founder-role {
+      color: #8cc9dc;
+      margin-bottom: 0;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: #8cc9dc;
+    }
+
+    /* Interactive terminal */
+    .terminal-wrap {
+      max-width: 920px;
+      margin: 0 auto 30px;
+      background: #040c10;
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #081820;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 3px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--btn-steel);
+      color: #fff;
+      border-color: var(--btn-steel);
+    }
+
+    .replay-btn {
+      background: rgba(55, 109, 130, 0.25);
+      border: 1px solid rgba(90, 155, 173, 0.45);
+      color: #bfe4ef;
+      padding: 5px 12px;
+      border-radius: 3px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .terminal-body {
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      min-height: 220px;
+      display: grid;
+      align-content: start;
+      gap: 7px;
+    }
+
+    .t-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: baseline;
+      animation: tLineIn 0.28s ease both;
+    }
+
+    @keyframes tLineIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .t-line .t-step,
+    .t-line .t-loc,
+    .t-line .t-verdict {
+      opacity: 0;
+      transform: translateY(2px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .t-line .t-step.show,
+    .t-line .t-loc.show,
+    .t-line .t-verdict.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .t-step { color: #6ab5cb; font-weight: 700; }
+    .t-loc { color: #9eb4bc; }
+    .t-text { white-space: pre-wrap; }
+
+    .t-caret {
+      display: inline-block;
+      width: 7px;
+      height: 1em;
+      margin-left: 2px;
+      background: #6ab5cb;
+      vertical-align: text-bottom;
+      animation: tBlink 0.8s steps(1) infinite;
+    }
+
+    @keyframes tBlink {
+      50% { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .t-line { animation: none; }
+      .t-caret { animation: none; display: none; }
+      .t-line .t-step,
+      .t-line .t-loc,
+      .t-line .t-verdict { transition: none; }
+    }
+    .badge-confirmed {
+      background: rgba(180, 65, 65, 0.22);
+      color: #ff9c9c;
+      border: 1px solid rgba(255, 120, 120, 0.35);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-fp {
+      background: rgba(60, 145, 115, 0.22);
+      color: #8ee0be;
+      border: 1px solid rgba(110, 205, 165, 0.35);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: rgba(9, 26, 33, 0.8);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--btn-steel);
+      color: #fff;
+      border-color: var(--btn-steel);
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 4px 11px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #bfe4ef;
+      background: rgba(55, 109, 130, 0.25);
+      border: 1px solid rgba(90, 155, 173, 0.45);
+      border-radius: 3px;
+    }
+
+
+    /* Report preview */
+    #report { border-bottom: 1px solid var(--divider); }
+
+    .report-window {
+      background: #040c10;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .report-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: #081820;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .report-top-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .report-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #6ab5cb;
+    }
+
+    .report-top strong { font-size: 0.9rem; }
+
+    .report-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.02em;
+      font-weight: 600;
+      color: #8cc9dc;
+      background: rgba(55, 109, 130, 0.22);
+      border: 1px solid rgba(90, 155, 173, 0.35);
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+
+    .report-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .report-body {
+      padding: 20px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .report-stats {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .rstat {
+      background: rgba(9, 26, 33, 0.8);
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .rstat-n {
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .rstat-l {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #c5dce3;
+    }
+
+    .rstat-g { font-size: 0.7rem; color: var(--text-muted); }
+    .rstat-high .rstat-n { color: #f5a524; }
+    .rstat-med .rstat-n { color: #e8c468; }
+    .rstat-low .rstat-n { color: #7aa8ff; }
+    .rstat-info .rstat-n { color: #aab2c2; }
+
+    .sev-bar {
+      display: flex;
+      height: 6px;
+      border-radius: 99px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.04);
+      gap: 2px;
+    }
+
+    .sev-seg { display: block; height: 100%; }
+    .seg-high { background: #f5a524; }
+    .seg-med { background: #e8c468; }
+    .seg-low { background: #4c8dff; }
+    .seg-info { background: #7b8396; }
+
+    .report-cols {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .report-main, .report-side { min-width: 0; }
+
+    .report-h3 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #8cc9dc;
+      margin-bottom: 10px;
+    }
+
+    .rchip {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 2px 7px;
+      border-radius: 3px;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .rchip.high { background: rgba(245, 165, 36, 0.14); color: #ffc46b; border: 1px solid rgba(245, 165, 36, 0.4); }
+    .rchip.medium { background: rgba(232, 196, 104, 0.12); color: #f0d68c; border: 1px solid rgba(232, 196, 104, 0.32); }
+    .rchip.low { background: rgba(76, 141, 255, 0.14); color: #9dc0ff; border: 1px solid rgba(76, 141, 255, 0.38); }
+    .rchip.info { background: rgba(139, 147, 167, 0.14); color: #c3c9d6; border: 1px solid rgba(139, 147, 167, 0.32); }
+
+    .vchip {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid;
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+
+    .vchip.confirmed, .vchip.standing { color: #8ee0be; border-color: rgba(110, 205, 165, 0.5); background: rgba(60, 145, 115, 0.12); }
+    .vchip.likely, .vchip.downgraded, .vchip.disputed { color: #f0d68c; border-color: rgba(232, 196, 104, 0.5); background: rgba(232, 196, 104, 0.08); }
+
+    .finding-card {
+      background: linear-gradient(165deg, rgba(14, 40, 50, 0.75), rgba(6, 17, 22, 0.9));
+      border: 1px solid var(--card-border);
+      border-left: 3px solid #f5a524;
+      border-radius: 4px;
+      padding: 18px;
+    }
+
+    .finding-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .finding-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #c5dce3;
+    }
+
+    .finding-title {
+      font-size: 0.96rem;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .finding-meta {
+      display: grid;
+      gap: 5px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      background: rgba(4, 12, 16, 0.65);
+      border: 1px solid var(--divider);
+      border-radius: 4px;
+    }
+
+    .fmeta-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .f-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #7fa1ad;
+    }
+
+    .finding-meta code,
+    .flow-chain code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.73rem;
+      color: #bfe4ef;
+      background: rgba(55, 109, 130, 0.16);
+      border: 1px solid rgba(90, 155, 173, 0.2);
+      padding: 1px 6px;
+      border-radius: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .finding-meta code { justify-self: start; }
+
+    .finding-sec { margin-bottom: 12px; }
+    .finding-sec:last-child { margin-bottom: 0; }
+    .finding-sec .f-label { display: block; margin-bottom: 4px; }
+    .finding-sec p { font-size: 0.84rem; color: #c7dbe2; }
+    .finding-sec p .vchip { margin-right: 4px; }
+
+    .flow-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-arrow { color: #5f8b99; font-size: 0.75rem; }
+
+    .finding-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-top: 12px;
+      margin-top: 4px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .finding-two .finding-sec { margin-bottom: 0; }
+    .finding-fix p { color: var(--text-main); }
+
+    .report-side {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pdf-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(165deg, rgba(14, 40, 50, 0.75), rgba(6, 17, 22, 0.9));
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      padding: 18px;
+    }
+
+    .pdf-panel-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .pdf-panel-icon {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      color: #6ab5cb;
+      background: rgba(55, 109, 130, 0.22);
+      border: 1px solid rgba(90, 155, 173, 0.35);
+    }
+
+    .pdf-panel-file {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: #c5dce3;
+    }
+
+    .pdf-panel-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .pdf-list {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      font-size: 0.85rem;
+      color: #c7dbe2;
+      margin-bottom: 18px;
+    }
+
+    .pdf-list li {
+      position: relative;
+      padding-left: 22px;
+    }
+
+    .pdf-list li::before {
+      content: "\2713";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #6ab5cb;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .pdf-panel-link {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #6ab5cb;
+    }
+
+    .pdf-panel-link:hover { color: #a5d8e7; }
+
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: -22px 0 22px;
+    }
+
+    .report-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #051218;
+      background: #6ab5cb;
+      border: 1px solid #6ab5cb;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .report-download:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .report-download svg { flex: 0 0 auto; }
+
+    .report-pdf-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 960px) {
+      .report-stats { grid-template-columns: repeat(2, 1fr); }
+      .rstat-total { grid-column: 1 / -1; }
+      .report-cols { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 580px) {
+      .report-body { padding: 14px; }
+      .finding-card { padding: 15px; }
+      .finding-two { grid-template-columns: 1fr; }
+      .fmeta-row { grid-template-columns: 1fr; gap: 1px; }
+    }
+
+    /* Engagement models */
+    .engage-grid { position: relative; }
+
+    .model-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      border-radius: 6px;
+      overflow: hidden;
+      border-color: var(--model-accent-border);
+      background:
+        radial-gradient(ellipse 85% 60% at 0% 0%, var(--model-accent-glow), transparent 70%),
+        linear-gradient(165deg, rgba(10, 28, 36, 0.92), rgba(5, 14, 18, 0.96));
+    }
+
+    .model-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--model-accent);
+    }
+
+    .model-sast {
+      --model-accent: #6ab5cb;
+      --model-accent-soft: rgba(106, 181, 203, 0.14);
+      --model-accent-border: rgba(106, 181, 203, 0.38);
+      --model-accent-glow: rgba(44, 110, 127, 0.38);
+    }
+
+    .model-remediate {
+      --model-accent: #f0b45a;
+      --model-accent-soft: rgba(240, 180, 90, 0.12);
+      --model-accent-border: rgba(240, 180, 90, 0.34);
+      --model-accent-glow: rgba(170, 112, 36, 0.3);
+    }
+
+    .model-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .model-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .model-icon {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      color: var(--model-accent);
+      background: var(--model-accent-soft);
+      border: 1px solid var(--model-accent-border);
+    }
+
+    .model-num {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--model-accent);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .model-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      font-weight: 600;
+      color: var(--model-accent);
+      border: 1px solid var(--model-accent-border);
+      background: var(--model-accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .model-card h3 { font-size: 1.28rem; margin-bottom: 10px; }
+    .model-card p { font-size: 0.92rem; }
+
+    .model-list {
+      list-style: none;
+      margin: 18px 0 24px;
+      display: grid;
+      gap: 9px;
+      font-size: 0.86rem;
+      color: #c7dbe2;
+    }
+
+    .model-list li {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .model-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--model-accent);
+      font-weight: 700;
+    }
+
+    .model-cta {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #051218;
+      background: var(--model-accent);
+      border: 1px solid var(--model-accent);
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .model-cta:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    .engage-or {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #071318;
+      border: 1px solid rgba(140, 190, 205, 0.32);
+      box-shadow: 0 0 0 4px rgba(5, 10, 13, 0.9);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .guarantee-band {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 26px;
+      border-radius: 6px;
+      border: 1px solid rgba(142, 224, 190, 0.42);
+      background:
+        radial-gradient(ellipse 55% 130% at 0% 50%, rgba(142, 224, 190, 0.16), transparent 70%),
+        linear-gradient(135deg, rgba(10, 34, 34, 0.92), rgba(6, 18, 22, 0.96));
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .guarantee-icon {
+      width: 52px;
+      height: 52px;
+      flex: 0 0 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #8ee0be;
+      background: rgba(142, 224, 190, 0.12);
+      border: 1px solid rgba(142, 224, 190, 0.45);
+    }
+
+    .guarantee-band strong {
+      display: block;
+      font-size: 1.08rem;
+      color: #8ee0be;
+      margin-bottom: 3px;
+      letter-spacing: 0.01em;
+    }
+
+    .guarantee-band p {
+      font-size: 0.95rem;
+      color: #d7e8ec;
+    }
+
+    .access-band {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      background: rgba(11, 32, 40, 0.75);
+      border: 1px solid rgba(90, 155, 173, 0.35);
+      border-radius: 4px;
+    }
+
+    .access-icon {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      background: rgba(55, 109, 130, 0.25);
+      border: 1px solid rgba(90, 155, 173, 0.35);
+    }
+
+    .access-band strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .access-band p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .checklist {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .checklist li::before {
+      content: "✓ ";
+      color: #6ab5cb;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .lock-panel {
+      background: linear-gradient(160deg, #0b2430, #061015);
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+    }
+
+    .cta-band {
+      position: relative;
+      text-align: center;
+      padding: 72px 0;
+      background:
+        radial-gradient(ellipse 75% 60% at 50% 50%, rgba(28, 92, 108, 0.35), transparent 70%),
+        #061116;
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .cta-band h2 { font-size: 1.7rem; margin-bottom: 10px; }
+    .cta-band p { color: var(--text-muted); margin-bottom: 22px; }
+
+    footer {
+      padding: 52px 0 28px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .footer-col h4 {
+      color: var(--text-main);
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul { list-style: none; display: grid; gap: 7px; }
+    .footer-col a:hover { color: var(--text-main); }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: #081820;
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      padding: 24px;
+    }
+
+    .modal h3 { margin-bottom: 8px; }
+    .modal p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 16px; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.8rem; margin-bottom: 5px; color: #c4d7de; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      background: #040c10;
+      border: 1px solid var(--card-border);
+      border-radius: 3px;
+      color: var(--text-main);
+      font-size: 0.88rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .modal-status {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: #8ee0be;
+      display: none;
+    }
+
+    .modal-status.err { color: #ff9b9b; }
+    .modal-status a {
+      display: inline-block;
+      margin-top: 6px;
+      color: #7fe3c4;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .modal-status a:hover { color: #a9f2dd; }
+
+    @media (max-width: 960px) {
+      .engage-or { display: none; }
+      .banks-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .split { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .nav-toggle { display: inline-flex; }
+      .mobile-nav.open { display: flex; }
+    }
+
+    @media (max-width: 760px) {
+      .disc-link-card { padding: 12px 14px; min-height: 66px; }
+      .disc-name { font-size: 0.96rem; }
+    }
+
+    @media (max-width: 580px) {
+      .disc-grid, .grid-4, .grid-2, .footer-grid { grid-template-columns: 1fr; }
+      .banks-band { padding: 28px 0; }
+      .banks-note { margin-bottom: 14px; }
+      .banks-grid {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 24px;
+        margin: 0 -24px;
+        padding: 2px 24px 6px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .banks-grid::-webkit-scrollbar { display: none; }
+      .bank-logo-card {
+        flex: 0 0 164px;
+        width: 164px;
+        min-height: 60px;
+        padding: 10px 12px;
+        gap: 8px;
+        font-size: 0.8rem;
+        scroll-snap-align: start;
+      }
+      .bank-mark { width: 26px; height: 26px; flex: 0 0 26px; }
+      .banks-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .banks-arrow {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        color: #cfe3ea;
+        border: 1px solid var(--card-border);
+        border-radius: 50%;
+        cursor: pointer;
+      }
+      .banks-arrow:disabled { opacity: 0.35; cursor: default; }
+      .banks-dots { display: flex; align-items: center; gap: 6px; }
+      .banks-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: rgba(140, 190, 205, 0.28);
+        transition: background 0.18s ease, transform 0.18s ease;
+      }
+      .banks-dot.active { background: #8cc9dc; transform: scale(1.35); }
+      .disc-link-card { min-height: 78px; }
+      .nav-inner { gap: 10px; }
+      .brand { font-size: 0.8rem; gap: 7px; line-height: 1.25; }
+      .brand svg { flex: 0 0 auto; width: 20px; height: 20px; }
+      .nav-right { flex: 0 0 auto; gap: 8px; }
+      .nav-right .btn-primary { padding: 8px 11px; font-size: 0.78rem; line-height: 1.2; }
+      .terminal-bar { padding: 10px; }
+      .scenario-tabs {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .tab-btn {
+        padding: 6px 4px;
+        font-size: 0.72rem;
+        line-height: 1.3;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .replay-btn { margin-left: auto; }
+      .guarantee-band { padding: 18px; gap: 14px; align-items: flex-start; }
+      .guarantee-icon { width: 44px; height: 44px; flex: 0 0 44px; }
+      .guarantee-band strong { font-size: 1rem; }
+      .guarantee-band p { font-size: 0.88rem; }
+    }
+
+    @media (max-width: 360px) {
+      .tab-btn { font-size: 0.64rem; padding: 6px 2px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.5 12 23C16.6 21.5 20 16.8 20 11.5V5.5L12 2Z" stroke="#6ab5cb" stroke-width="1.8"/>
+          <path d="M9 12L11 14L15.5 9.5" stroke="#eef5f7" stroke-width="1.8"/>
+        </svg>
+        <span data-i18n="brand_name">CP Security</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#engage" data-i18n="nav_engage">How it works</a>
+        <a href="#scanner" data-i18n="nav_scanner">The AI SAST</a>
+        <a href="#report" data-i18n="nav_report">Sample report</a>
+        <a href="#founders" data-i18n="nav_founders">Founders</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="btn-primary" onclick="openModal()" data-i18n="nav_cta">Request analysis</button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav">
+          <span class="sr-only" data-i18n="nav_menu">Menu</span>
+          <span class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#engage" data-i18n="nav_engage">How it works</a>
+      <a href="#scanner" data-i18n="nav_scanner">The AI SAST</a>
+      <a href="#report" data-i18n="nav_report">Sample report</a>
+      <a href="#founders" data-i18n="nav_founders">Founders</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <svg class="wave-bg" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,220 C320,110 620,330 980,210 C1180,145 1320,175 1440,230 L1440,420 L0,420 Z" fill="#174c5b"/>
+      <path d="M0,290 C360,210 710,360 1120,250 C1280,208 1370,230 1440,260 L1440,420 L0,420 Z" fill="#0d2c36"/>
+    </svg>
+
+    <div class="container hero-content">
+      <h1 data-i18n="hero_title">The state-of-the-art AI SAST for banks</h1>
+      <p data-i18n="hero_sub">
+        We built an AI SAST that reads your source code like a senior pentester - finding real vulnerabilities, filtering false positives, and telling you exactly what to fix. Take the AI SAST for your team, or let our engineers fix everything it finds.
+      </p>
+      <button type="button" class="btn-primary" onclick="openModal()" data-i18n="hero_cta">Request source code analysis</button>
+
+      <div class="cred-strip">
+        <span class="cred-pill" data-i18n="cred_1">OWASP Serbia Chapter leader</span>
+        <span class="cred-pill" data-i18n="cred_2">HackerOne disclosures (DuckDuckGo, Starbucks, Cloudflare)</span>
+        <span class="cred-pill" data-i18n="cred_3">AI SAST · 100+ vulnerability classes</span>
+        <span class="cred-pill" data-i18n="cred_4">Only source code access required</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="disc-band" aria-label="Security disclosures">
+    <div class="container">
+      <p class="disc-note" data-i18n="disc_note">Security vulnerabilities found and disclosed by our team</p>
+      <div class="disc-grid">
+        <a class="disc-link-card" href="https://hackerone.com/cujanovic" target="_blank" rel="noopener noreferrer">
+          <span class="disc-name">DuckDuckGo</span>
+          <span class="disc-meta"><span data-i18n="disc_meta">View on HackerOne</span> <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="disc-link-card" href="https://hackerone.com/cujanovic" target="_blank" rel="noopener noreferrer">
+          <span class="disc-name">Starbucks</span>
+          <span class="disc-meta"><span data-i18n="disc_meta">View on HackerOne</span> <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="disc-link-card" href="https://hackerone.com/cujanovic" target="_blank" rel="noopener noreferrer">
+          <span class="disc-name">Cloudflare</span>
+          <span class="disc-meta"><span data-i18n="disc_meta">View on HackerOne</span> <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="banks-band" aria-label="Banking clients">
+    <div class="container">
+      <p class="banks-note" data-i18n="banks_note">
+        These are some of the banks we work with on various projects.
+      </p>
+      <div class="banks-carousel">
+      <div class="banks-grid" id="banksGrid">
+        <div class="bank-logo-card">
+          <span class="bank-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 2L14 13H11.2L8 6.8L4.8 13H2L8 2Z" fill="#8cc9dc"/>
+            </svg>
+          </span>
+          <span>AIK Bank</span>
+        </div>
+        <div class="bank-logo-card">
+          <span class="bank-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="5" stroke="#8cc9dc" stroke-width="2"/>
+              <path d="M5.5 8H10.5" stroke="#eef5f7" stroke-width="1.8"/>
+            </svg>
+          </span>
+          <span>Erste Bank</span>
+        </div>
+        <div class="bank-logo-card">
+          <span class="bank-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <rect x="3" y="3" width="10" height="10" rx="5" stroke="#8cc9dc" stroke-width="2"/>
+              <circle cx="8" cy="8" r="2" fill="#eef5f7"/>
+            </svg>
+          </span>
+          <span>OTP Bank</span>
+        </div>
+        <div class="bank-logo-card">
+          <span class="bank-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 13V3H9.5C11.4 3 12.8 4.2 12.8 6.1C12.8 8 11.4 9.2 9.5 9.2H5.6V13H3Z" fill="#8cc9dc"/>
+            </svg>
+          </span>
+          <span>ProCredit Bank</span>
+        </div>
+        <div class="bank-logo-card">
+          <span class="bank-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 1.5L13.5 8L8 14.5L2.5 8L8 1.5Z" stroke="#8cc9dc" stroke-width="1.8"/>
+            </svg>
+          </span>
+          <span>Raiffeisen Bank Int.</span>
+        </div>
+        <div class="bank-logo-card">
+          <span class="bank-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <rect x="2.5" y="2.5" width="11" height="11" rx="2.5" stroke="#8cc9dc" stroke-width="1.8"/>
+              <rect x="6" y="6" width="4" height="4" rx="0.8" fill="#eef5f7"/>
+            </svg>
+          </span>
+          <span>Société Générale</span>
+        </div>
+        <div class="bank-logo-card">
+          <span class="bank-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4.5 3.5V8a3.5 3.5 0 0 0 7 0V3.5" stroke="#8cc9dc" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>UniCredit</span>
+        </div>
+        <div class="bank-logo-card">
+          <span class="bank-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M5 3.5V12.5" stroke="#8cc9dc" stroke-width="2" stroke-linecap="round"/>
+              <path d="M11.5 3.5L6 8L11.5 12.5" stroke="#eef5f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>Komercijalna Banka</span>
+        </div>
+        <div class="bank-logo-card">
+          <span class="bank-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 12.5V3.5L12 12.5V3.5" stroke="#8cc9dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>NLB</span>
+        </div>
+        <div class="bank-logo-card">
+          <span class="bank-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M2 12.5L6.8 4.5L9.3 8.2L10.8 6L14 12.5H2Z" stroke="#8cc9dc" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M9.3 8.2L8.1 10.3" stroke="#eef5f7" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>Gorenjska Banka</span>
+        </div>
+      </div>
+      <div class="banks-controls">
+        <button type="button" class="banks-arrow" id="banksPrev" aria-controls="banksGrid">
+          <span class="sr-only" data-i18n="banks_prev">Previous banks</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="banks-dots" id="banksDots" aria-hidden="true"></div>
+        <button type="button" class="banks-arrow" id="banksNext" aria-controls="banksGrid">
+          <span class="sr-only" data-i18n="banks_next">Next banks</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="engage" style="border-bottom: 1px solid var(--divider);">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="engage_title">Two ways to engage</h2>
+        <p data-i18n="engage_sub">A state-of-the-art AI SAST built by offensive security practitioners. You choose how deep we get involved.</p>
+      </div>
+
+      <div class="grid-2 engage-grid">
+        <article class="card model-card model-sast">
+          <div class="model-head">
+            <span class="model-badge">
+              <span class="model-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="7" y="7" width="10" height="10" rx="2"/>
+                  <rect x="10.5" y="10.5" width="3" height="3" rx="0.5"/>
+                  <line x1="9" y1="3" x2="9" y2="7"/>
+                  <line x1="15" y1="3" x2="15" y2="7"/>
+                  <line x1="9" y1="17" x2="9" y2="21"/>
+                  <line x1="15" y1="17" x2="15" y2="21"/>
+                  <line x1="3" y1="9" x2="7" y2="9"/>
+                  <line x1="3" y1="15" x2="7" y2="15"/>
+                  <line x1="17" y1="9" x2="21" y2="9"/>
+                  <line x1="17" y1="15" x2="21" y2="15"/>
+                </svg>
+              </span>
+              <span class="model-num">01</span>
+            </span>
+            <span class="model-tag" data-i18n="model_1_tag">AI SAST access</span>
+          </div>
+          <h3 data-i18n="model_1_t">We give you the AI SAST</h3>
+          <p data-i18n="model_1_d">It performs the complete analysis on its own and hands your team a prioritized report of what to fix - your engineers make the changes.</p>
+          <ul class="model-list">
+            <li data-i18n="model_1_l1">Autonomous end-to-end source code analysis</li>
+            <li data-i18n="model_1_l2">Exact file, line, and fix guidance for every finding</li>
+            <li data-i18n="model_1_l3">False positives filtered by the adversarial Judge gate</li>
+          </ul>
+          <a href="#contact" class="model-cta" data-i18n="model_1_cta">Request AI SAST access →</a>
+        </article>
+
+        <div class="engage-or" aria-hidden="true" data-i18n="engage_or">or</div>
+
+        <article class="card model-card model-remediate">
+          <div class="model-head">
+            <span class="model-badge">
+              <span class="model-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+              </span>
+              <span class="model-num">02</span>
+            </span>
+            <span class="model-tag" data-i18n="model_2_tag">Done for you</span>
+          </div>
+          <h3 data-i18n="model_2_t">Our AI SAST analyzes, we fix</h3>
+          <p data-i18n="model_2_d">Our AI SAST runs the analysis, and our security engineers fix everything it finds in your codebase - then re-scan to prove the vulnerability is closed.</p>
+          <ul class="model-list">
+            <li data-i18n="model_2_l1">Everything from the AI SAST model, plus remediation</li>
+            <li data-i18n="model_2_l2">Fixes implemented by offensive security engineers</li>
+            <li data-i18n="model_2_l3">Re-scan verification and a clean report for audit</li>
+          </ul>
+          <a href="#contact" class="model-cta" data-i18n="model_2_cta">Request full remediation →</a>
+        </article>
+      </div>
+
+      <div class="guarantee-band">
+        <div class="guarantee-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L5 6v5.5c0 4.4 2.9 8.3 7 9.5 4.1-1.2 7-5.1 7-9.5V6l-7-3Z"/>
+            <path d="M9 12l2.2 2.2L15.5 9.8"/>
+          </svg>
+        </div>
+        <div>
+          <strong data-i18n="guarantee_t">Our guarantee</strong>
+          <p data-i18n="guarantee_d">You pay only if we find critical vulnerabilities in your code. If the analysis uncovers none, you pay nothing.</p>
+        </div>
+      </div>
+
+      <div class="access-band">
+        <div class="access-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M8 7L3 12L8 17" stroke="#8cc9dc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 7L21 12L16 17" stroke="#8cc9dc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13.5 5L10.5 19" stroke="#eef5f7" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <strong data-i18n="access_t">All we need is access to your source code files.</strong>
+          <p data-i18n="access_d">Read-only repository access or an exported archive - whichever fits your security policy. No production access. The AI SAST can run entirely on machines your company provides and on your own AI/LLM systems: nothing has to be ours. We only bring the scanner to the table.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="srv_title">What the AI SAST finds</h2>
+        <p data-i18n="srv_sub">100+ vulnerability classes across the stacks banks actually run - from public APIs and auth layers to AI systems and infrastructure.</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <polyline points="7 9 10 12 7 15"/>
+              <line x1="12" y1="15" x2="17" y2="15"/>
+              <path d="M16.5 7.5L18.5 5.5"/>
+            </svg>
+          </div>
+          <h3 data-i18n="srv_1_t">Injection & server-side attacks</h3>
+          <p data-i18n="srv_1_d">SQLi, command injection, SSTI, XXE, SSRF, path traversal, and unsafe deserialization across APIs and web apps.</p>
+          <a href="#scanner" class="card-link" data-i18n="learn_more">Learn more →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="2"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              <circle cx="12" cy="16" r="1.4"/>
+              <line x1="12" y1="17.4" x2="12" y2="19"/>
+            </svg>
+          </div>
+          <h3 data-i18n="srv_2_t">Broken access control & auth</h3>
+          <p data-i18n="srv_2_d">IDOR/BOLA, privilege escalation, JWT/OAuth/SAML flaws, hardcoded secrets, and misconfigured BaaS rules.</p>
+          <a href="#scanner" class="card-link" data-i18n="learn_more">Learn more →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="7" width="10" height="10" rx="2"/>
+              <rect x="10.5" y="10.5" width="3" height="3" rx="0.5"/>
+              <line x1="9" y1="3" x2="9" y2="7"/>
+              <line x1="15" y1="3" x2="15" y2="7"/>
+              <line x1="9" y1="17" x2="9" y2="21"/>
+              <line x1="15" y1="17" x2="15" y2="21"/>
+              <line x1="3" y1="9" x2="7" y2="9"/>
+              <line x1="3" y1="15" x2="7" y2="15"/>
+              <line x1="17" y1="9" x2="21" y2="9"/>
+              <line x1="17" y1="15" x2="21" y2="15"/>
+            </svg>
+          </div>
+          <h3 data-i18n="srv_3_t">AI & LLM security</h3>
+          <p data-i18n="srv_3_d">OWASP LLM Top 10, MCP server review, prompt-injection boundaries, and tool-abuse paths in your AI features.</p>
+          <a href="#scanner" class="card-link" data-i18n="learn_more">Learn more →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17.1 9.5 3.75 3.75 0 0 1 17.5 18H7z"/>
+              <polyline points="9.5 13.5 12 11 14.5 13.5"/>
+              <line x1="12" y1="11" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <h3 data-i18n="srv_4_t">Cloud, IaC & smart contracts</h3>
+          <p data-i18n="srv_4_d">Terraform, Kubernetes, CI/CD, nginx configs, and Solidity/Solana - focused on blast radius and privilege escalation.</p>
+          <a href="#scanner" class="card-link" data-i18n="learn_more">Learn more →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scanner" style="background: rgba(8, 23, 30, 0.55); border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider);">
+    <div class="container">
+      <div class="section-head">
+        <span class="demo-badge" data-i18n="scan_demo">Interactive demo</span>
+        <h2 data-i18n="scan_title">Inside the AI SAST</h2>
+        <p data-i18n="scan_sub">The AI SAST engine is built to cut rule-based SAST noise and unguided LLM hallucinations.</p>
+      </div>
+
+      <div class="terminal-wrap">
+        <div class="terminal-bar">
+          <div class="scenario-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-scenario="node">Node.js API</button>
+            <button type="button" class="tab-btn" data-scenario="mcp">AI & MCP</button>
+            <button type="button" class="tab-btn" data-scenario="iac">Terraform / K8s</button>
+          </div>
+          <button type="button" class="replay-btn" id="replayBtn" data-i18n="replay_btn">Run / replay</button>
+        </div>
+        <div class="terminal-body" id="terminalBody" aria-live="polite"></div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 28px;">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3 data-i18n="scan_1_t">Source → sink taint analysis</h3>
+          <p data-i18n="scan_1_d">Read-once pass per file evaluating untrusted sources, sanitizers, and dangerous sinks across 100+ classes.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3 data-i18n="scan_2_t">Adversarial judge gate</h3>
+          <p data-i18n="scan_2_d">Second-opinion verification issuing CONFIRMED, LIKELY, or FALSE POSITIVE verdicts tied to exact lines.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3 data-i18n="scan_3_t">Cross-scan memory</h3>
+          <p data-i18n="scan_3_d">Git-SHA-aware project memory preserving confirmed primitives and hotspots without skipping coverage.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="classFilters">
+        <button type="button" class="filter-btn active" data-cat="all" data-i18n="flt_all">All (100+)</button>
+        <button type="button" class="filter-btn" data-cat="injection" data-i18n="flt_inj">Injection & SSRF</button>
+        <button type="button" class="filter-btn" data-cat="auth" data-i18n="flt_auth">Auth & access</button>
+        <button type="button" class="filter-btn" data-cat="cloud" data-i18n="flt_cloud">Cloud, IaC & MCP</button>
+        <button type="button" class="filter-btn" data-cat="ai" data-i18n="flt_ai">OWASP LLM Top 10</button>
+      </div>
+
+      <div class="card" id="classDetail" style="text-align: center; max-width: 780px; margin: 0 auto;">
+        <strong id="classTitle">100+ vulnerability knowledge bases</strong>
+        <p id="classDesc" style="margin-top: 6px;">
+          Covers Web/API, Auth/JWT/OAuth, BaaS (Supabase/Firebase), SSRF, Terraform/K8s/nginx, MCP servers, OWASP LLM Top 10, and Solidity/Solana.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="report">
+    <div class="container">
+      <div class="section-head">
+        <span class="demo-badge" data-i18n="report_badge">Sample output</span>
+        <h2 data-i18n="report_title">The report you get</h2>
+        <p data-i18n="report_sub">Every scan ends with one self-contained report: prioritized findings and a concrete fix for each one. Here is a quick look - the full sample report is in the PDF.</p>
+      </div>
+
+      <div class="report-actions">
+        <a class="report-download" id="reportPdfLink" data-pdf-link href="sample-report.pdf?v=2" download="sample-report.pdf">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+          <span data-i18n="report_pdf_cta">Download the full sample report (PDF)</span>
+        </a>
+        <span class="report-pdf-meta" data-i18n="report_pdf_meta">PDF · 4 pages · 0.9 MB</span>
+      </div>
+
+      <div class="report-window">
+        <div class="report-top">
+          <div class="report-top-left">
+            <span class="report-dot" aria-hidden="true"></span>
+            <strong data-i18n="report_doc_title">SAST security report</strong>
+            <span class="report-tag" data-i18n="report_anon">Anonymized real scan</span>
+          </div>
+          <span class="report-date">2026-12-26</span>
+        </div>
+
+        <div class="report-body">
+          <div class="report-stats">
+            <div class="rstat rstat-total">
+              <span class="rstat-n">716</span>
+              <span class="rstat-l" data-i18n="report_stat_findings">Findings</span>
+              <span class="rstat-g" data-i18n="report_stat_groups">in 372 groups ≈ 372 fixes</span>
+            </div>
+            <div class="rstat rstat-high">
+              <span class="rstat-n">13</span>
+              <span class="rstat-l" data-i18n="report_stat_high">High</span>
+              <span class="rstat-g" data-i18n="report_stat_high_note">13 findings · 12 groups</span>
+            </div>
+            <div class="rstat rstat-med">
+              <span class="rstat-n">275</span>
+              <span class="rstat-l" data-i18n="report_stat_medium">Medium</span>
+              <span class="rstat-g" data-i18n="report_stat_medium_note">275 findings · 144 groups</span>
+            </div>
+            <div class="rstat rstat-low">
+              <span class="rstat-n">381</span>
+              <span class="rstat-l" data-i18n="report_stat_low">Low</span>
+              <span class="rstat-g" data-i18n="report_stat_low_note">381 findings · 190 groups</span>
+            </div>
+            <div class="rstat rstat-info">
+              <span class="rstat-n">47</span>
+              <span class="rstat-l" data-i18n="report_stat_info">Info</span>
+              <span class="rstat-g" data-i18n="report_stat_info_note">47 findings · 26 groups</span>
+            </div>
+          </div>
+
+          <div class="sev-bar" aria-hidden="true">
+            <span class="sev-seg seg-high" style="width: 1.8%"></span>
+            <span class="sev-seg seg-med" style="width: 38.4%"></span>
+            <span class="sev-seg seg-low" style="width: 53.2%"></span>
+            <span class="sev-seg seg-info" style="width: 6.6%"></span>
+          </div>
+
+          <div class="report-cols">
+            <div class="report-main">
+              <h3 class="report-h3" data-i18n="report_anatomy">Anatomy of a finding</h3>
+              <article class="finding-card">
+                <div class="finding-head">
+                  <span class="rchip high" data-i18n="report_stat_high">High</span>
+                  <strong class="finding-id">VULN-051 · business_logic</strong>
+                  <span class="vchip confirmed" data-i18n="v_confirmed">Confirmed</span>
+                </div>
+                <h4 class="finding-title" data-i18n="rf_title">A bank statement with a recognized reference can mark an unpaid invoice fully paid despite a partial or unrelated transaction, then start fulfillment.</h4>
+
+                <div class="finding-meta">
+                  <div class="fmeta-row"><span class="f-label">CWE</span><code>CWE-841</code></div>
+                  <div class="fmeta-row"><span class="f-label" data-i18n="lbl_file">File</span><code>src/lib/talas.functions.ts:421</code></div>
+                  <div class="fmeta-row"><span class="f-label" data-i18n="lbl_entry">Entry point</span><code>src/lib/talas.functions.ts:398 - matchStatement</code></div>
+                </div>
+
+                <div class="finding-sec">
+                  <span class="f-label" data-i18n="lbl_desc">Description</span>
+                  <p data-i18n="rf_desc">The statement importer treats a numeric reference substring as proof of full settlement and omits the amount, direction, and transaction identity checks.</p>
+                </div>
+
+                <div class="finding-sec">
+                  <span class="f-label" data-i18n="lbl_impact">Impact</span>
+                  <p data-i18n="rf_impact">A bank statement containing a recognized reference can mark an unpaid invoice fully paid despite a partial or unrelated transaction, then start fulfillment.</p>
+                </div>
+
+                <div class="finding-sec">
+                  <span class="f-label" data-i18n="lbl_flow">Flow</span>
+                  <div class="flow-chain">
+                    <code>talas.functions.ts:398</code><span class="flow-arrow">→</span>
+                    <code>talas.functions.ts:411</code><span class="flow-arrow">→</span>
+                    <code>talas.functions.ts:421</code><span class="flow-arrow">→</span>
+                    <code>status-emails.server.ts:113</code>
+                  </div>
+                </div>
+
+                <div class="finding-two">
+                  <div class="finding-sec">
+                    <span class="f-label" data-i18n="lbl_adv">Adversarial review</span>
+                    <p><span class="vchip standing" data-i18n="v_standing">Standing</span> <span data-i18n="rf_adv">A second, adversarial review could not disprove the exploit path. Severity kept.</span></p>
+                  </div>
+                  <div class="finding-sec finding-fix">
+                    <span class="f-label" data-i18n="lbl_fix">Remediation</span>
+                    <p data-i18n="rf_fix">Parse structured transactions, match credit direction, currency, and amount to the outstanding obligation, and consume the bank transaction identifier atomically with settlement.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <aside class="report-side">
+              <h3 class="report-h3" data-i18n="report_full_title">Inside the full PDF</h3>
+              <div class="pdf-panel">
+                <div class="pdf-panel-head">
+                  <span class="pdf-panel-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
+                  </span>
+                  <span>
+                    <span class="pdf-panel-file" data-pdf-file>sample-report.pdf</span>
+                    <span class="pdf-panel-sub" data-i18n="report_pdf_meta">PDF · 4 pages · 0.9 MB</span>
+                  </span>
+                </div>
+                <ul class="pdf-list">
+                  <li data-i18n="report_full_1">Severity breakdown and key numbers</li>
+                  <li data-i18n="report_full_2">Verdicts and top categories across all 372 groups</li>
+                  <li data-i18n="report_full_3">All 13 High findings - 12 groups with file, line, and verdict</li>
+                  <li data-i18n="report_full_4">Full anatomy of VULN-051: description, impact, flow, fix</li>
+                  <li data-i18n="report_full_5">More findings across Medium, Low, and Info</li>
+                  <li data-i18n="report_full_6">Remediation priority, positive patterns, and hardening notes</li>
+                  <li data-i18n="report_full_7">Open verification items to confirm before handover</li>
+                  <li data-i18n="report_full_8">How to read the report: verdicts and groups explained</li>
+                </ul>
+                <a class="pdf-panel-link" data-pdf-link href="sample-report.pdf?v=2" download="sample-report.pdf"><span data-i18n="report_pdf_cta2">Download the PDF →</span></a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="founders">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="fnd_title">Leadership & credibility</h2>
+        <p data-i18n="fnd_sub">No invented roles, no inflated results. Everything we say here can be checked in public records.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="founder-head">
+            <img class="founder-avatar" src="predrag.jpg?v=2" alt="Predrag Cujanovic" width="64" height="64" loading="lazy" decoding="async">
+            <div>
+              <h3 data-i18n="fnd_1_name">Predrag Cujanovic (@cujanovic)</h3>
+              <p data-i18n="fnd_1_role" class="founder-role">OWASP Serbia Chapter leader · security researcher</p>
+            </div>
+          </div>
+          <p data-i18n="fnd_1_bio">
+            Active in OWASP Serbia events and eSecurity talks (including SSRF testing), resolved HackerOne reports across major targets. Associated historically with ESecurity (inactive in public registry since 2020).
+          </p>
+        </article>
+        <article class="card">
+          <div class="founder-head">
+            <img class="founder-avatar" src="nemanja.jpg?v=2" alt="Nemanja Cedomirovic" width="64" height="64" loading="lazy" decoding="async">
+            <div>
+              <h3 data-i18n="fnd_2_name">Nemanja Cedomirovic (@cedomirovic)</h3>
+              <p data-i18n="fnd_2_role" class="founder-role">Co-founder · business strategy & enterprise delivery</p>
+            </div>
+          </div>
+          <p data-i18n="fnd_2_bio">
+            Founder of Growit, an agile consulting agency (2017) whose clients include OTP Bank, Erste Bank, Raiffeisen Bank, A1, Generali, and PwC. Co-founder of PHP Serbia, the largest programming community in the Balkans with 3,000+ members, and EY Entrepreneur of the Year 2023 nominee. Over a decade building IT companies, communities, and delivery teams.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container split">
+      <div>
+        <h2 style="font-size: 1.7rem; margin-bottom: 10px;" data-i18n="posture_title">From source code to closed findings.</h2>
+        <p style="color: var(--text-muted); font-size: 0.94rem;" data-i18n="posture_sub">
+          Give us access to your source files - on your machines and AI/LLM systems if you prefer. The AI SAST analyzes, verifies, and reports, and if you choose full remediation, our engineers fix what it finds.
+        </p>
+        <ul class="checklist">
+          <li data-i18n="chk_1">Every finding backed by file path, line number, and proof of exploitability</li>
+          <li data-i18n="chk_2">Adversarial Judge gate removes false positives before they reach your team</li>
+          <li data-i18n="chk_3">Prioritized fix guidance - or fixes we implement and re-scan</li>
+        </ul>
+      </div>
+
+      <div class="lock-panel">
+        <svg width="150" height="150" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+          <rect x="30" y="66" width="90" height="64" rx="8" fill="#103644" stroke="#63b3ca" stroke-width="2.5"/>
+          <path d="M48 66V48C48 33 60 22 75 22C90 22 102 33 102 48V66" stroke="#8ad0e3" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="75" cy="96" r="9" fill="#d9f2f8"/>
+          <rect x="72" y="102" width="6" height="14" rx="2" fill="#d9f2f8"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="contact">
+    <div class="container">
+      <h2 data-i18n="cta_title">See what the AI SAST finds in your code.</h2>
+      <p data-i18n="cta_sub">All it takes to start is access to your source code files. The AI SAST can run on machines your company provides and on your own AI/LLM systems - nothing has to be ours. Tell us your stack and preferred engagement model.</p>
+      <button type="button" class="btn-primary" onclick="openModal()" data-i18n="cta_btn">Request source code analysis</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color: var(--text-main); display: block; margin-bottom: 8px;" data-i18n="brand_name">CP Security</strong>
+          <p data-i18n="footer_about">State-of-the-art AI SAST for banks - autonomous source code analysis and remediation.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="nav_services">Services</h4>
+          <ul>
+            <li><a href="#engage" data-i18n="nav_engage">How it works</a></li>
+            <li><a href="#scanner" data-i18n="nav_scanner">The AI SAST</a></li>
+            <li><a href="#report" data-i18n="nav_report">Sample report</a></li>
+            <li><a href="#services" data-i18n="srv_title">What the AI SAST finds</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="nav_founders">Founders</h4>
+          <ul>
+            <li><a href="https://github.com/cujanovic" target="_blank" rel="noopener noreferrer">GitHub @cujanovic</a></li>
+            <li><a href="https://hackerone.com/cujanovic" target="_blank" rel="noopener noreferrer">HackerOne profile</a></li>
+            <li><a href="https://www.cujanovic.com/" target="_blank" rel="noopener noreferrer">cujanovic.com</a></li>
+            <li><a href="https://nemanjacedomirovic.com/" target="_blank" rel="noopener noreferrer">nemanjacedomirovic.com</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="nav_contact">Contact</h4>
+          <ul>
+            <li><a href="#" onclick="openModal(); return false;" data-i18n="nav_cta">Request analysis</a></li>
+            <li><span data-i18n="footer_loc">Belgrade / remote</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2027</span> CP Security</span>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">ENG</button>
+          <button type="button" class="lang-btn" data-lang="sr">SRB</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="auditModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle" data-i18n="modal_title">Request source code analysis</h3>
+      <p data-i18n="modal_sub">Share your stack, repository size, and preferred model - AI SAST access or full remediation. The AI SAST can run on your machines and AI/LLM systems.</p>
+      <form id="auditForm" onsubmit="submitAudit(event)">
+        <input type="hidden" name="access_key" value="2d581a05-50e7-4061-ba67-b65eb5ee1391" />
+        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="field">
+          <label for="fEmail" data-i18n="lbl_email">Work email</label>
+          <input id="fEmail" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="security@company.com" />
+        </div>
+        <div class="field">
+          <label for="fScope" data-i18n="lbl_scope">Stack, repo size & engagement model</label>
+          <textarea id="fScope" name="message" rows="3" required maxlength="2000" data-i18n-placeholder="lbl_scope_ph" placeholder="Web API + mobile backend, ~300k LOC, AI SAST access / full remediation..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" onclick="closeModal()" data-i18n="btn_cancel">Cancel</button>
+          <button type="submit" class="btn-primary" id="auditSubmit" data-i18n="btn_send">Send request</button>
+        </div>
+        <p class="modal-status" id="modalStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="i18n/sr.js?v=2"></script>
+  <script>
+    const I18N = {
+      en: {
+        brand_name: "CP Security",
+        nav_engage: "How it works",
+        nav_services: "Services",
+        nav_scanner: "The AI SAST",
+        nav_founders: "Founders",
+        nav_contact: "Contact",
+        nav_cta: "Request analysis",
+        nav_menu: "Menu",
+        hero_title: "The state-of-the-art AI SAST for banks",
+        hero_sub: "We built an AI SAST that reads your source code like a senior pentester - finding real vulnerabilities, filtering false positives, and telling you exactly what to fix. Take the AI SAST for your team, or let our engineers fix everything it finds.",
+        hero_cta: "Request source code analysis",
+        cred_1: "OWASP Serbia Chapter leader",
+        cred_2: "HackerOne disclosures (DuckDuckGo, Starbucks, Cloudflare)",
+        cred_3: "AI SAST · 100+ vulnerability classes",
+        cred_4: "Only source code access required",
+        disc_note: "Security vulnerabilities found and disclosed by our team",
+        disc_meta: "View on HackerOne",
+        banks_note: "These are some of the banks we work with on various projects.",
+        banks_prev: "Previous banks",
+        banks_next: "Next banks",
+        engage_title: "Two ways to engage",
+        engage_sub: "A state-of-the-art AI SAST built by offensive security practitioners. You choose how deep we get involved.",
+        engage_or: "or",
+        model_1_tag: "AI SAST access",
+        model_1_t: "We give you the AI SAST",
+        model_1_d: "It performs the complete analysis on its own and hands your team a prioritized report of what to fix - your engineers make the changes.",
+        model_1_l1: "Autonomous end-to-end source code analysis",
+        model_1_l2: "Exact file, line, and fix guidance for every finding",
+        model_1_l3: "False positives filtered by the adversarial Judge gate",
+        model_1_cta: "Request AI SAST access →",
+        model_2_tag: "Done for you",
+        model_2_t: "Our AI SAST analyzes, we fix",
+        model_2_d: "Our AI SAST runs the analysis, and our security engineers fix everything it finds in your codebase - then re-scan to prove the vulnerability is closed.",
+        model_2_l1: "Everything from the AI SAST model, plus remediation",
+        model_2_l2: "Fixes implemented by offensive security engineers",
+        model_2_l3: "Re-scan verification and a clean report for audit",
+        model_2_cta: "Request full remediation →",
+        guarantee_t: "Our guarantee",
+        guarantee_d: "You pay only if we find critical vulnerabilities in your code. If the analysis uncovers none, you pay nothing.",
+        access_t: "All we need is access to your source code files.",
+        access_d: "Read-only repository access or an exported archive - whichever fits your security policy. No production access. The AI SAST can run entirely on machines your company provides and on your own AI/LLM systems: nothing has to be ours. We only bring the scanner to the table.",
+        srv_title: "What the AI SAST finds",
+        srv_sub: "100+ vulnerability classes across the stacks banks actually run - from public APIs and auth layers to AI systems and infrastructure.",
+        srv_1_t: "Injection & server-side attacks",
+        srv_1_d: "SQLi, command injection, SSTI, XXE, SSRF, path traversal, and unsafe deserialization across APIs and web apps.",
+        srv_2_t: "Broken access control & auth",
+        srv_2_d: "IDOR/BOLA, privilege escalation, JWT/OAuth/SAML flaws, hardcoded secrets, and misconfigured BaaS rules.",
+        srv_3_t: "AI & LLM security",
+        srv_3_d: "OWASP LLM Top 10, MCP server review, prompt-injection boundaries, and tool-abuse paths in your AI features.",
+        srv_4_t: "Cloud, IaC & smart contracts",
+        srv_4_d: "Terraform, Kubernetes, CI/CD, nginx configs, and Solidity/Solana - focused on blast radius and privilege escalation.",
+        learn_more: "Learn more →",
+        replay_btn: "Run / replay",
+        scan_demo: "Interactive demo",
+        scan_title: "Inside the AI SAST",
+        scan_sub: "The AI SAST engine is built to cut rule-based SAST noise and unguided LLM hallucinations.",
+        scan_1_t: "Source → sink taint analysis",
+        scan_1_d: "Read-once pass per file evaluating untrusted sources, sanitizers, and dangerous sinks across 100+ classes.",
+        scan_2_t: "Adversarial judge gate",
+        scan_2_d: "Second-opinion verification issuing CONFIRMED, LIKELY, or FALSE POSITIVE verdicts tied to exact lines.",
+        scan_3_t: "Cross-scan memory",
+        scan_3_d: "Git-SHA-aware project memory preserving confirmed primitives and hotspots without skipping coverage.",
+        flt_all: "All (100+)",
+        flt_inj: "Injection & SSRF",
+        flt_auth: "Auth & access",
+        flt_cloud: "Cloud, IaC & MCP",
+        flt_ai: "OWASP LLM Top 10",
+        nav_report: "Sample report",
+        report_badge: "Sample output",
+        report_title: "The report you get",
+        report_sub: "Every scan ends with one self-contained report: prioritized findings and a concrete fix for each one. Here is a quick look - the full sample report is in the PDF.",
+        report_doc_title: "SAST security report",
+        report_anon: "Anonymized real scan",
+        report_pdf_cta: "Download the full sample report (PDF)",
+        report_pdf_meta: "PDF · 4 pages · 0.9 MB",
+        report_full_title: "Inside the full PDF",
+        report_full_1: "Severity breakdown and key numbers",
+        report_full_2: "Verdicts and top categories across all 372 groups",
+        report_full_3: "All 13 High findings - 12 groups with file, line, and verdict",
+        report_full_4: "Full anatomy of VULN-051: description, impact, flow, fix",
+        report_full_5: "More findings across Medium, Low, and Info",
+        report_full_6: "Remediation priority, positive patterns, and hardening notes",
+        report_full_7: "Open verification items to confirm before handover",
+        report_full_8: "How to read the report: verdicts and groups explained",
+        report_pdf_cta2: "Download the PDF →",
+        report_stat_findings: "Findings",
+        report_stat_groups: "in 372 groups ≈ 372 fixes",
+        report_stat_high: "High",
+        report_stat_high_note: "13 findings · 12 groups",
+        report_stat_medium: "Medium",
+        report_stat_medium_note: "275 findings · 144 groups",
+        report_stat_low: "Low",
+        report_stat_low_note: "381 findings · 190 groups",
+        report_stat_info: "Info",
+        report_stat_info_note: "47 findings · 26 groups",
+        report_anatomy: "Anatomy of a finding",
+        lbl_file: "File",
+        lbl_entry: "Entry point",
+        lbl_desc: "Description",
+        lbl_impact: "Impact",
+        lbl_flow: "Flow",
+        lbl_adv: "Adversarial review",
+        lbl_fix: "Remediation",
+        v_confirmed: "Confirmed",
+        v_standing: "Standing",
+        rf_title: "A bank statement with a recognized reference can mark an unpaid invoice fully paid despite a partial or unrelated transaction, then start fulfillment.",
+        rf_desc: "The statement importer treats a numeric reference substring as proof of full settlement and omits the amount, direction, and transaction identity checks.",
+        rf_impact: "A bank statement containing a recognized reference can mark an unpaid invoice fully paid despite a partial or unrelated transaction, then start fulfillment.",
+        rf_adv: "A second, adversarial review could not disprove the exploit path. Severity kept.",
+        rf_fix: "Parse structured transactions, match credit direction, currency, and amount to the outstanding obligation, and consume the bank transaction identifier atomically with settlement.",
+        fnd_title: "Leadership & credibility",
+        fnd_sub: "No invented roles, no inflated results. Everything we say here can be checked in public records.",
+        fnd_1_name: "Predrag Cujanovic (@cujanovic)",
+        fnd_1_role: "OWASP Serbia Chapter leader · security researcher",
+        fnd_1_bio: "Active in OWASP Serbia events and eSecurity talks (including SSRF testing), resolved HackerOne reports across major targets. Associated historically with ESecurity (inactive in public registry since 2020).",
+        fnd_2_name: "Nemanja Cedomirovic (@cedomirovic)",
+        fnd_2_role: "Co-founder · business strategy & enterprise delivery",
+        fnd_2_bio: "Founder of Growit, an agile consulting agency (2017) whose clients include OTP Bank, Erste Bank, Raiffeisen Bank, A1, Generali, and PwC. Co-founder of PHP Serbia, the largest programming community in the Balkans with 3,000+ members, and EY Entrepreneur of the Year 2023 nominee. Over a decade building IT companies, communities, and delivery teams.",
+        posture_title: "From source code to closed findings.",
+        posture_sub: "Give us access to your source files - on your machines and AI/LLM systems if you prefer. The AI SAST analyzes, verifies, and reports, and if you choose full remediation, our engineers fix what it finds.",
+        chk_1: "Every finding backed by file path, line number, and proof of exploitability",
+        chk_2: "Adversarial Judge gate removes false positives before they reach your team",
+        chk_3: "Prioritized fix guidance - or fixes we implement and re-scan",
+        cta_title: "See what the AI SAST finds in your code.",
+        cta_sub: "All it takes to start is access to your source code files. The AI SAST can run on machines your company provides and on your own AI/LLM systems - nothing has to be ours. Tell us your stack and preferred engagement model.",
+        cta_btn: "Request source code analysis",
+        footer_about: "State-of-the-art AI SAST for banks - autonomous source code analysis and remediation.",
+        modal_title: "Request source code analysis",
+        modal_sub: "Share your stack, repository size, and preferred model - AI SAST access or full remediation. The AI SAST can run on your machines and AI/LLM systems.",
+        lbl_email: "Work email",
+        lbl_scope: "Stack, repo size & engagement model",
+        lbl_scope_ph: "Web API + mobile backend, ~300k LOC, AI SAST access / full remediation...",
+        footer_loc: "Belgrade / remote",
+        btn_cancel: "Cancel",
+        btn_send: "Send request",
+        modal_sending: "Sending...",
+        modal_ok: "Thanks - your request has been sent. We will get back to you shortly.",
+        modal_err: "Sending failed. Please try again, or email us directly at nemanja@growit.tech.",
+        modal_mailto: "Open your email app with this message prefilled",
+        mail_subject: "New source code analysis request - CP Security",
+        seo_title: "AI SAST for Banks - Source Code Audit | CP Security",
+        seo_desc: "CP Security's AI SAST audits bank source code: verified vulnerabilities with exploit proof, concrete fixes, and a full PDF report.",
+        seo_image_alt: "CP Security - AI SAST for banks, with a sample confirmed high-severity finding"
+      }
+    };
+
+    const CLASSES = {
+      en: {
+        all: { t: "100+ vulnerability knowledge bases", d: "Covers Web/API, Auth/JWT/OAuth, BaaS (Supabase/Firebase), SSRF, Terraform/K8s/nginx, MCP servers, OWASP LLM Top 10, and Solidity/Solana." },
+        injection: { t: "Injection & server-side attacks", d: "SQLi, RCE/command injection, SSTI, XXE, SSRF, path traversal, prototype pollution, and deserialization." },
+        auth: { t: "Access control, auth & BaaS", d: "IDOR/BOLA, privilege escalation, JWT/OAuth/OIDC/SAML flaws, hardcoded secrets, and Supabase/Firebase rules." },
+        cloud: { t: "Cloud, IaC, nginx & MCP", d: "Terraform, CloudFormation, Kubernetes, Docker/CI-CD, nginx configs, subdomain takeover, and MCP security." },
+        ai: { t: "OWASP LLM Top 10", d: "Prompt injection, insecure output handling, excessive agency, RAG/vector weaknesses, and LLM config poisoning." }
+      }
+    };
+
+    if (window.CP_LOCALE_SR && window.CP_LOCALE_SR.i18n) {
+      I18N.sr = window.CP_LOCALE_SR.i18n;
+      CLASSES.sr = window.CP_LOCALE_SR.classes || CLASSES.en;
+    }
+
+    const LANG_META = {
+      en: { ogLocale: "en_US", ogLocaleAlt: "sr_RS", reportPdf: "sample-report.pdf", ogImage: "og-image.png" },
+      sr: { ogLocale: "sr_RS", ogLocaleAlt: "en_US", reportPdf: "sample-report-sr.pdf", ogImage: "og-image-sr.png" }
+    };
+
+    const SCENARIOS = {
+      node: [
+        { step: "[1/7 Scope]", loc: "src/routes/webhook.ts", text: "Loaded Express/TS lenses (SSRF, IDOR, SQLi) · read-once budget 1x", verdict: null },
+        { step: "[3/7 Taint]", loc: "src/services/fetcher.ts:44", text: "req.body.callbackUrl -> axios.get(url) without allowlist", verdict: null },
+        { step: "[5/7 Judge]", loc: "src/services/fetcher.ts:44", text: "Internal metadata IP reachable in PoC", verdict: "CONFIRMED" },
+        { step: "[5/7 Judge]", loc: "src/queries/invoices.ts:19", text: "Parameterized pg query with tenantId guard on line 17", verdict: "FALSE POSITIVE" },
+        { step: "[7/7 Report]", loc: ".sast-cache/", text: "Updated project-memory.md (git SHA pinned)", verdict: null }
+      ],
+      mcp: [
+        { step: "[1/7 Scope]", loc: "mcp-server/tools.ts", text: "Loaded MCP + OWASP LLM Top 10 references", verdict: null },
+        { step: "[3/7 Taint]", loc: "mcp-server/shell.ts:88", text: "Tool arg path passes into execSync without root check", verdict: null },
+        { step: "[5/7 Judge]", loc: "mcp-server/shell.ts:88", text: "Prompt-injected tool call can traverse outside workspace", verdict: "CONFIRMED" },
+        { step: "[5/7 Judge]", loc: "mcp-server/output.ts:31", text: "Escaped via DOMPurify before client render", verdict: "FALSE POSITIVE" },
+        { step: "[7/7 Report]", loc: "findings/mcp-audit.md", text: "Severity rated High (ordinary authenticated MCP session)", verdict: null }
+      ],
+      iac: [
+        { step: "[1/7 Scope]", loc: "infra/terraform/", text: "Loaded Terraform, K8s YAML, and nginx lenses", verdict: null },
+        { step: "[3/7 Taint]", loc: "infra/k8s/deploy.yaml:62", text: "hostNetwork: true + privileged: true on worker pod", verdict: null },
+        { step: "[5/7 Judge]", loc: "infra/k8s/deploy.yaml:62", text: "Direct node escape path verified in manifest", verdict: "CONFIRMED" },
+        { step: "[5/7 Judge]", loc: "infra/nginx/api.conf:12", text: "proxy_pass uses static upstream variable", verdict: "FALSE POSITIVE" },
+        { step: "[7/7 Report]", loc: ".sast-cache/", text: "Cross-scan baseline persisted for PR diffing", verdict: null }
+      ]
+    };
+
+    let currentLang = "en";
+    let currentCat = "all";
+    let currentScenario = "node";
+    let playToken = 0;
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function renderClassDetail() {
+      const item = (CLASSES[currentLang] && CLASSES[currentLang][currentCat]) || CLASSES.en.all;
+      document.getElementById("classTitle").textContent = item.t;
+      document.getElementById("classDesc").textContent = item.d;
+    }
+
+    function wait(ms, token) {
+      return new Promise((resolve) => setTimeout(() => resolve(token === playToken), ms));
+    }
+
+    function buildLine(row) {
+      const div = document.createElement("div");
+      div.className = "t-line";
+
+      const step = document.createElement("span");
+      step.className = "t-step";
+      step.textContent = row.step;
+
+      const loc = document.createElement("span");
+      loc.className = "t-loc";
+      loc.textContent = row.loc;
+
+      const text = document.createElement("span");
+      text.className = "t-text";
+      const textNode = document.createTextNode("");
+
+      div.append(step, loc, text);
+
+      let badge = null;
+      if (row.verdict) {
+        badge = document.createElement("span");
+        badge.className = "t-verdict " + (row.verdict === "CONFIRMED" ? "badge-confirmed" : "badge-fp");
+        badge.textContent = row.verdict;
+        div.appendChild(badge);
+      }
+
+      return { div, step, loc, text, textNode, badge };
+    }
+
+    async function playScenario(key) {
+      currentScenario = key;
+      const token = ++playToken;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.scenario === key));
+      const body = document.getElementById("terminalBody");
+      body.innerHTML = "";
+      const lines = SCENARIOS[key] || SCENARIOS.node;
+
+      if (REDUCED_MOTION) {
+        lines.forEach((row) => {
+          const { div, step, loc, textNode, badge } = buildLine(row);
+          step.classList.add("show");
+          loc.classList.add("show");
+          textNode.data = row.text;
+          if (badge) badge.classList.add("show");
+          body.appendChild(div);
+        });
+        return;
+      }
+
+      for (const row of lines) {
+        if (token !== playToken) return;
+
+        const { div, step, loc, text, textNode, badge } = buildLine(row);
+        const caret = document.createElement("span");
+        caret.className = "t-caret";
+        text.append(textNode, caret);
+        body.appendChild(div);
+
+        if (!(await wait(90, token))) return;
+        step.classList.add("show");
+
+        if (!(await wait(150, token))) return;
+        loc.classList.add("show");
+
+        if (!(await wait(180, token))) return;
+
+        const chars = Array.from(row.text);
+        for (const ch of chars) {
+          if (token !== playToken) return;
+          textNode.data += ch;
+          if (!(await wait(ch === " " ? 6 : 13, token))) return;
+        }
+        caret.remove();
+
+        if (badge) {
+          if (!(await wait(150, token))) return;
+          badge.classList.add("show");
+        }
+
+        if (!(await wait(badge ? 650 : 420, token))) return;
+      }
+    }
+
+    function hasLang(lang) {
+      return Object.prototype.hasOwnProperty.call(I18N, lang);
+    }
+
+    function applyLang(lang) {
+      currentLang = hasLang(lang) ? lang : "en";
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem("site_lang", currentLang); } catch (err) {}
+
+      document.title = dict.seo_title;
+      const setMeta = (id, attr, value) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute(attr, value);
+      };
+      setMeta("metaDescription", "content", dict.seo_desc);
+      setMeta("ogTitle", "content", dict.seo_title);
+      setMeta("ogDescription", "content", dict.seo_desc);
+      setMeta("twTitle", "content", dict.seo_title);
+      setMeta("twDescription", "content", dict.seo_desc);
+      const isSr = currentLang === "sr";
+      const langMeta = LANG_META[currentLang] || LANG_META.en;
+      setMeta("ogLocale", "content", langMeta.ogLocale);
+      setMeta("ogLocaleAlt", "content", langMeta.ogLocaleAlt);
+      setMeta("ogImageAlt", "content", dict.seo_image_alt);
+      setMeta("twImageAlt", "content", dict.seo_image_alt);
+      try {
+        if (location.protocol === "http:" || location.protocol === "https:") {
+          const pageUrl = location.origin + location.pathname + (isSr ? "?lang=sr" : "");
+          const imgUrl = new URL(langMeta.ogImage, location.href).href;
+          setMeta("canonicalLink", "href", pageUrl);
+          setMeta("ogUrl", "content", pageUrl);
+          setMeta("twUrl", "content", pageUrl);
+          setMeta("ogImage", "content", imgUrl);
+          setMeta("ogImageSecure", "content", imgUrl);
+          setMeta("twImage", "content", imgUrl);
+          setMeta("imageSrc", "href", imgUrl);
+          const url = new URL(location.href);
+          if (isSr) url.searchParams.set("lang", "sr");
+          else url.searchParams.delete("lang");
+          if (url.href !== location.href) history.replaceState(null, "", url.href);
+        }
+      } catch (err) {}
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key]) el.setAttribute("placeholder", dict[key]);
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+
+      const pdfFile = langMeta.reportPdf;
+      document.querySelectorAll("[data-pdf-link]").forEach((link) => {
+        link.setAttribute("href", pdfFile + "?v=2");
+        link.setAttribute("download", pdfFile);
+      });
+      document.querySelectorAll("[data-pdf-file]").forEach((el) => {
+        el.textContent = pdfFile;
+      });
+
+      renderClassDetail();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderClassDetail();
+      });
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => playScenario(btn.dataset.scenario));
+    });
+
+    document.getElementById("replayBtn").addEventListener("click", () => playScenario(currentScenario));
+
+    const navToggle = document.getElementById("navToggle");
+    const mobileNav = document.getElementById("mobileNav");
+    function setMobileNav(open) {
+      mobileNav.classList.toggle("open", open);
+      navToggle.classList.toggle("open", open);
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    navToggle.addEventListener("click", () => {
+      setMobileNav(!mobileNav.classList.contains("open"));
+    });
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMobileNav(false));
+    });
+    document.addEventListener("click", (e) => {
+      if (mobileNav.classList.contains("open") && !e.target.closest("header")) setMobileNav(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setMobileNav(false);
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 960) setMobileNav(false);
+    });
+
+    const banksGrid = document.getElementById("banksGrid");
+    const banksDots = document.getElementById("banksDots");
+    const banksPrev = document.getElementById("banksPrev");
+    const banksNext = document.getElementById("banksNext");
+    if (banksGrid && banksDots && banksPrev && banksNext) {
+      const bankCards = [...banksGrid.children];
+      bankCards.forEach(() => {
+        const dot = document.createElement("span");
+        dot.className = "banks-dot";
+        banksDots.appendChild(dot);
+      });
+      const bankDots = [...banksDots.children];
+      function updateBanksCarousel() {
+        const max = Math.max(0, banksGrid.scrollWidth - banksGrid.clientWidth);
+        const ratio = max > 0 ? Math.min(1, Math.max(0, banksGrid.scrollLeft / max)) : 0;
+        const active = Math.round(ratio * (bankCards.length - 1));
+        bankDots.forEach((dot, i) => dot.classList.toggle("active", i === active));
+        banksPrev.disabled = max <= 0 || banksGrid.scrollLeft <= 2;
+        banksNext.disabled = max <= 0 || banksGrid.scrollLeft >= max - 2;
+      }
+      function scrollBanksBy(dir) {
+        const gap = parseFloat(getComputedStyle(banksGrid).columnGap) || 10;
+        const step = bankCards[0].getBoundingClientRect().width + gap;
+        banksGrid.scrollBy({ left: dir * step, behavior: "smooth" });
+      }
+      banksPrev.addEventListener("click", () => scrollBanksBy(-1));
+      banksNext.addEventListener("click", () => scrollBanksBy(1));
+      banksGrid.addEventListener("scroll", () => window.requestAnimationFrame(updateBanksCarousel), { passive: true });
+      window.addEventListener("resize", updateBanksCarousel);
+      updateBanksCarousel();
+    }
+
+    function openModal() {
+      setMobileNav(false);
+      document.getElementById("modalStatus").style.display = "none";
+      document.getElementById("auditModal").classList.add("open");
+    }
+    function closeModal() { document.getElementById("auditModal").classList.remove("open"); }
+    document.getElementById("auditModal").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+    const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+    async function submitAudit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const status = document.getElementById("modalStatus");
+      const submitBtn = document.getElementById("auditSubmit");
+      if (submitBtn.disabled) return;
+      const dict = I18N[currentLang] || I18N.en;
+      const emailVal = document.getElementById("fEmail").value.trim();
+      const msgVal = document.getElementById("fScope").value.trim();
+      submitBtn.disabled = true;
+      submitBtn.textContent = dict.modal_sending;
+      status.classList.remove("err");
+      status.textContent = dict.modal_sending;
+      status.style.display = "block";
+      try {
+        const res = await fetch(WEB3FORMS_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: form.elements.access_key.value,
+            subject: dict.mail_subject,
+            from_name: "CP Security website",
+            replyto: emailVal,
+            email: emailVal,
+            message: msgVal,
+            botcheck: form.elements.botcheck && form.elements.botcheck.checked ? "1" : ""
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === "false" || data.success === false) {
+          throw new Error(data.message || ("HTTP " + res.status));
+        }
+        status.classList.remove("err");
+        status.textContent = (I18N[currentLang] || I18N.en).modal_ok;
+        form.reset();
+      } catch (err) {
+        const dictErr = I18N[currentLang] || I18N.en;
+        status.classList.add("err");
+        status.textContent = dictErr.modal_err;
+        try {
+          const body = msgVal + (emailVal ? "\n\n" + emailVal : "");
+          const link = document.createElement("a");
+          link.href = "mailto:nemanja@growit.tech?subject=" + encodeURIComponent(dictErr.mail_subject) + "&body=" + encodeURIComponent(body);
+          link.textContent = dictErr.modal_mailto;
+          status.appendChild(document.createElement("br"));
+          status.appendChild(link);
+        } catch (mailErr) {}
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = (I18N[currentLang] || I18N.en).btn_send;
+      }
+    }
+
+    const footerYear = document.getElementById("footerYear");
+    if (footerYear) footerYear.textContent = String(new Date().getFullYear());
+
+    const urlLang = new URLSearchParams(location.search).get("lang");
+    let storedLang = null;
+    try { storedLang = localStorage.getItem("site_lang"); } catch (err) {}
+    applyLang(hasLang(urlLang) ? urlLang : (hasLang(storedLang) ? storedLang : "en"));
+    playScenario("node");
+  </script>
+</body>
+</html>

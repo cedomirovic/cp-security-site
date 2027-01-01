@@ -1,0 +1,40 @@
+# CP Security
+
+> CP Security is an AI SAST for banks: it audits source code like a senior pentester, filters false positives through an adversarial judge, and delivers verified vulnerabilities with exploit proof, concrete fixes, and a full PDF report.
+
+CP Security was founded by offensive security practitioners Predrag Cujanovic (OWASP Serbia Chapter leader, security researcher) and Nemanja Cedomirovic (co-founder, business strategy and enterprise delivery). The AI SAST covers 100+ vulnerability classes across web/API, auth, BaaS, cloud/IaC, MCP and AI systems, and smart contracts.
+
+Banks choose between two engagement models: AI SAST access (the AI SAST performs the complete analysis and hands the bank's team a prioritized report; the bank's engineers make the changes) or full remediation (CP Security's offensive security engineers fix everything the AI SAST finds, then re-scan to verify). Guarantee: the bank pays only if critical vulnerabilities are found in its code; if none are found, it pays nothing. All that is needed is read-only access to source code files. The AI SAST can run entirely on machines the bank provides and on the bank's own AI/LLM systems - nothing has to be ours; we only bring the scanner to the table.
+
+The website is available in English and Serbian.
+
+## Pages
+
+- [CP Security - English](https://general-sufficiently-prisoners-federal.trycloudflare.com/): AI SAST for banks - source code audit, engagement models, what the AI SAST finds, interactive demo, sample report, founders, and contact form.
+- [CP Security - Serbian / Srpski](https://general-sufficiently-prisoners-federal.trycloudflare.com/?lang=sr): AI SAST za banke - analiza izvornog koda (same content in Serbian).
+
+## Key facts
+
+- Engagement models: "AI SAST access" (we give you the AI SAST - autonomous end-to-end source code analysis, prioritized report, your engineers fix) and "Done for you" (our AI SAST analyzes, our security engineers fix everything, then re-scan to prove the vulnerability is closed).
+- Guarantee: you pay only if we find critical vulnerabilities in your code; if the analysis uncovers none, you pay nothing.
+- Access required: read-only repository access or an exported archive - whichever fits the bank's security policy. No production access. The AI SAST can run entirely on machines the bank provides and on the bank's own AI/LLM systems: nothing has to be ours. We only bring the scanner to the table.
+- Coverage: 100+ vulnerability classes - injection and server-side attacks (SQLi, command injection, SSTI, XXE, SSRF, path traversal, unsafe deserialization), broken access control and auth (IDOR/BOLA, privilege escalation, JWT/OAuth/SAML flaws, hardcoded secrets, misconfigured BaaS rules), AI and LLM security (OWASP LLM Top 10, MCP server review, prompt-injection boundaries, tool-abuse paths), and cloud, IaC and smart contracts (Terraform, Kubernetes, CI/CD, nginx configs, Solidity/Solana).
+- How the AI SAST works: source → sink taint analysis in a read-once pass per file, an adversarial judge gate issuing CONFIRMED, LIKELY, or FALSE POSITIVE verdicts tied to exact lines, and git-SHA-aware cross-scan memory.
+- Report: every scan ends with one self-contained report - prioritized findings with exact file and line, flow, impact, adversarial review, and a concrete fix for each finding.
+- Founders: Predrag Cujanovic (@cujanovic), OWASP Serbia Chapter leader and security researcher, HackerOne disclosures (DuckDuckGo, Starbucks, Cloudflare); Nemanja Cedomirovic (@cedomirovic), co-founder, founder of Growit, co-founder of PHP Serbia.
+- Contact: nemanja@growit.tech · Belgrade / remote
+- Languages: English (en), Serbian (sr)
+
+## Sample report
+
+- [Sample security report - English (PDF, 4 pages)](https://general-sufficiently-prisoners-federal.trycloudflare.com/sample-report.pdf): anonymized real scan - 716 findings in 372 groups (13 High, 275 Medium, 381 Low, 47 Info), severity breakdown, top categories, full anatomy of VULN-051, remediation priorities, and how to read the report.
+- [Uzorak bezbednosnog izveštaja - srpski (PDF, 4 stranice)](https://general-sufficiently-prisoners-federal.trycloudflare.com/sample-report-sr.pdf): isti izveštaj na srpskom jeziku.
+
+## Full content
+
+- [Full site text in English and Serbian (Markdown)](https://general-sufficiently-prisoners-federal.trycloudflare.com/llms-full.txt): complete readable content of the site in both languages for LLM retrieval.
+
+## Optional
+
+- [Sitemap](https://general-sufficiently-prisoners-federal.trycloudflare.com/sitemap.xml)
+- [Robots policy](https://general-sufficiently-prisoners-federal.trycloudflare.com/robots.txt)
