@@ -21,7 +21,7 @@ The website is available in English and Serbian.
 - Coverage: 100+ vulnerability classes - injection and server-side attacks (SQLi, command injection, SSTI, XXE, SSRF, path traversal, unsafe deserialization), broken access control and auth (IDOR/BOLA, privilege escalation, JWT/OAuth/SAML flaws, hardcoded secrets, misconfigured BaaS rules), AI and LLM security (OWASP LLM Top 10, MCP server review, prompt-injection boundaries, tool-abuse paths), and cloud, IaC and smart contracts (Terraform, Kubernetes, CI/CD, nginx configs, Solidity/Solana).
 - How the AI SAST works: source → sink taint analysis in a read-once pass per file, an adversarial judge gate issuing CONFIRMED, LIKELY, or FALSE POSITIVE verdicts tied to exact lines, and git-SHA-aware cross-scan memory.
 - Report: every scan ends with one self-contained report - prioritized findings with exact file and line, flow, impact, adversarial review, and a concrete fix for each finding.
-- Founders: Predrag Cujanovic (@cujanovic), OWASP Serbia Chapter leader and security researcher, HackerOne disclosures (DuckDuckGo, Starbucks, Cloudflare); Nemanja Cedomirovic (@cedomirovic), co-founder, founder of Growit, co-founder of PHP Serbia.
+- Founders: Predrag Cujanovic (@cujanovic), OWASP Serbia Chapter leader and security researcher, HackerOne disclosures (DuckDuckGo, Starbucks, Xiaomi, Cloudflare); Nemanja Cedomirovic (@cedomirovic), co-founder, founder of Growit, co-founder of PHP Serbia.
 - Contact: nemanja@growit.tech · Belgrade / remote
 - Languages: English (en), Serbian (sr)
 

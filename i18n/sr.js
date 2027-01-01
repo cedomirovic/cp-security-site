@@ -12,7 +12,7 @@ window.CP_LOCALE_SR = {
     "hero_title": "State-of-the-art AI SAST za banke",
     "hero_sub": "Napravili smo AI SAST koji čita vaš izvorni kod kao iskusan pentester - pronalazi stvarne ranjivosti, filtrira lažne pozitive i tačno kaže šta da popravite. Uzmite AI SAST za svoj tim ili prepustite našim inženjerima da poprave sve što pronađe.",
     "hero_cta": "Zatraži analizu izvornog koda",
-    "cred_2": "HackerOne prijave (DuckDuckGo, Starbucks, Cloudflare)",
+    "cred_2": "HackerOne prijave (DuckDuckGo, Starbucks, Xiaomi, Cloudflare)",
     "cred_3": "AI SAST · 100+ klasa ranjivosti",
     "cred_4": "Potreban je samo pristup izvornom kodu",
     "disc_note": "Bezbednosne ranjivosti koje je pronašao i prijavio naš tim",

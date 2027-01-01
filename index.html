@@ -430,9 +430,9 @@
 
     .disc-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      max-width: 840px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
@@ -1524,6 +1524,7 @@
     @media (max-width: 960px) {
       .engage-or { display: none; }
       .banks-grid { grid-template-columns: repeat(2, 1fr); }
+      .disc-grid { grid-template-columns: repeat(2, 1fr); }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .grid-3 { grid-template-columns: 1fr; }
       .split { grid-template-columns: 1fr; }
@@ -1676,7 +1677,7 @@
       <button type="button" class="btn-primary" onclick="openModal()" data-i18n="hero_cta">Request source code analysis</button>
 
       <div class="cred-strip">
-        <span class="cred-pill" data-i18n="cred_2">HackerOne disclosures (DuckDuckGo, Starbucks, Cloudflare)</span>
+        <span class="cred-pill" data-i18n="cred_2">HackerOne disclosures (DuckDuckGo, Starbucks, Xiaomi, Cloudflare)</span>
         <span class="cred-pill" data-i18n="cred_3">AI SAST · 100+ vulnerability classes</span>
         <span class="cred-pill" data-i18n="cred_4">Only source code access required</span>
       </div>
@@ -1693,6 +1694,10 @@
         </a>
         <a class="disc-link-card" href="https://hackerone.com/cujanovic" target="_blank" rel="noopener noreferrer">
           <span class="disc-name">Starbucks</span>
+          <span class="disc-meta"><span data-i18n="disc_meta">View on HackerOne</span> <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="disc-link-card" href="https://hackerone.com/cujanovic" target="_blank" rel="noopener noreferrer">
+          <span class="disc-name">Xiaomi</span>
           <span class="disc-meta"><span data-i18n="disc_meta">View on HackerOne</span> <span aria-hidden="true">↗</span></span>
         </a>
         <a class="disc-link-card" href="https://hackerone.com/cujanovic" target="_blank" rel="noopener noreferrer">
@@ -2323,7 +2328,7 @@
         hero_title: "The state-of-the-art AI SAST for banks",
         hero_sub: "We built an AI SAST that reads your source code like a senior pentester - finding real vulnerabilities, filtering false positives, and telling you exactly what to fix. Take the AI SAST for your team, or let our engineers fix everything it finds.",
         hero_cta: "Request source code analysis",
-        cred_2: "HackerOne disclosures (DuckDuckGo, Starbucks, Cloudflare)",
+        cred_2: "HackerOne disclosures (DuckDuckGo, Starbucks, Xiaomi, Cloudflare)",
         cred_3: "AI SAST · 100+ vulnerability classes",
         cred_4: "Only source code access required",
         disc_note: "Security vulnerabilities found and disclosed by our team",

@@ -17,7 +17,7 @@
 
 We built an AI SAST that reads your source code like a senior pentester - finding real vulnerabilities, filtering false positives, and telling you exactly what to fix. Take the AI SAST for your team, or let our engineers fix everything it finds.
 
-- HackerOne disclosures (DuckDuckGo, Starbucks, Cloudflare)
+- HackerOne disclosures (DuckDuckGo, Starbucks, Xiaomi, Cloudflare)
 - AI SAST · 100+ vulnerability classes
 - Only source code access required
 
@@ -25,7 +25,7 @@ Call to action: Request source code analysis.
 
 ### Security vulnerabilities found and disclosed by our team
 
-DuckDuckGo, Starbucks, Cloudflare. Each name links to the HackerOne profile: https://hackerone.com/cujanovic
+DuckDuckGo, Starbucks, Xiaomi, Cloudflare. Each name links to the HackerOne profile: https://hackerone.com/cujanovic
 
 ### Banks
 
@@ -189,7 +189,7 @@ State-of-the-art AI SAST for banks - autonomous source code analysis and remedia
 
 Napravili smo AI SAST koji čita vaš izvorni kod kao iskusan pentester - pronalazi stvarne ranjivosti, filtrira lažne pozitive i tačno kaže šta da popravite. Uzmite AI SAST za svoj tim ili prepustite našim inženjerima da poprave sve što pronađe.
 
-- HackerOne prijave (DuckDuckGo, Starbucks, Cloudflare)
+- HackerOne prijave (DuckDuckGo, Starbucks, Xiaomi, Cloudflare)
 - AI SAST · 100+ klasa ranjivosti
 - Potreban je samo pristup izvornom kodu
 
@@ -197,7 +197,7 @@ Poziv na akciju: Zatraži analizu izvornog koda.
 
 ### Bezbednosne ranjivosti koje je pronašao i prijavio naš tim
 
-DuckDuckGo, Starbucks, Cloudflare. Svako ime vodi na HackerOne profil: https://hackerone.com/cujanovic
+DuckDuckGo, Starbucks, Xiaomi, Cloudflare. Svako ime vodi na HackerOne profil: https://hackerone.com/cujanovic
 
 ### Banke
 
