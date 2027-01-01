@@ -187,7 +187,7 @@ We scan your source code and give your team a prioritized report with evidence a
 
 Share your source code and technology stack. We scan it, your team remediates the findings, and we verify the fixes in an updated scan. No production access is required.
 
-Contact: nemanja@growit.tech · Belgrade / remote
+Contact: nemanja@growit.tech · Belgrade / Remote
 
 Request form fields: work email, technology stack, and repository size.
 

@@ -29,7 +29,7 @@ The website is available in English and Serbian.
 - Report: every scan ends with one self-contained report - prioritized findings with exact file and line, flow, impact, adversarial review, and a concrete fix for each finding.
 - Report format: CISO-focused summary and prioritized, evidence-backed findings with severity, CVSS where applicable, reproducible PoC/evidence, impact, and remediation guidance; board-ready summaries and remediation diffs can be included when agreed in scope.
 - Founders: Predrag Cujanovic (@cujanovic), OWASP Serbia Chapter leader and security researcher, HackerOne disclosures (Cloudflare, DuckDuckGo, Starbucks, Xiaomi); Nemanja Cedomirovic (@cedomirovic), co-founder, founder of Growit, co-founder of PHP Serbia.
-- Contact: nemanja@growit.tech · Belgrade / remote
+- Contact: nemanja@growit.tech · Belgrade / Remote
 - Languages: English (en), Serbian (sr)
 
 ## Sample report
